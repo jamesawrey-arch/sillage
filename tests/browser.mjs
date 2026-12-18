@@ -49,6 +49,25 @@ try {
   console.log('Testing', base)
   await pg.goto(base)
   await see('Explore by note')
+  const data = await pg.evaluate(async () => (await (await fetch('catalog.json')).json()).items)
+  const count = (names, skip, brand) =>
+    data.filter(
+      (p) =>
+        names.every((n) => p.notes.includes(n)) &&
+        !p.notes.includes(skip) &&
+        (!brand || p.brand === brand),
+    ).length
+  const vt = count(['Vanilla', 'Tobacco'])
+  const amber = count(['Vanilla', 'Tobacco', 'Amber'])
+  const noCinnamon = count(['Vanilla', 'Tobacco', 'Amber'], 'Cinnamon')
+  const layers = data.filter(
+    (p) =>
+      p.top.includes('Bergamot') &&
+      p.heart.includes('Lavender') &&
+      p.base.includes('Vanilla') &&
+      p.base.includes('Sandalwood'),
+  ).length
+  assert.ok(vt >= 26 && layers >= 8 && noCinnamon >= 8 && noCinnamon < amber)
   await pg.waitForFunction(() => !!navigator.serviceWorker.controller)
   await snap('home')
   const manifest = await pg.evaluate(async () => await (await fetch('manifest.webmanifest')).json())
@@ -60,7 +79,7 @@ try {
   console.log('Manifest and browser installability passed')
   await click('Search')
   await search('Vanilla + Tobacco')
-  await see('26 matches')
+  await see(vt + ' matches')
   await snap('search')
   await click('Open Parfums de Marly Herod')
   await see('Note pyramid')
@@ -119,22 +138,22 @@ try {
   await choose('Vanilla', 'Base')
   await choose('Sandalwood', 'Base')
   await snap('layers')
-  await click('Show 8 on-device matches')
-  await see('8 matches')
+  await click('Show ' + layers + ' on-device matches')
+  await see(layers + ' matches')
   await click('Clear all')
   await search('vanila + tobaco + amber')
-  await see('12 matches')
+  await see(amber + ' matches')
   await click('Exclude note')
   await pg.getByRole('searchbox').fill('cinnamon')
   await click('Cinnamon')
-  await click('Show 8 on-device matches')
+  await click('Show ' + noCinnamon + ' on-device matches')
   await click('Any')
   await pg.waitForTimeout(150)
-  assert.ok((await pg.locator('.count h2').innerText()) !== '8 matches')
+  assert.ok((await pg.locator('.count h2').innerText()) !== noCinnamon + ' matches')
   await click('Match all')
   await click('Best match')
   await click('Alphabetical')
-  await see('8 matches')
+  await see(noCinnamon + ' matches')
   await click('Filters')
   await pg.locator('select').first().selectOption('Tom Ford')
   await click('Show 0 matches')
@@ -147,7 +166,7 @@ try {
     assert.ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await click('Search')
     await search('vanilla + tobacco')
-    await see('26 matches')
+    await see(vt + ' matches')
     assert.ok(await pg.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     if (width === 375) await snap('small')
     await click('Clear all')
@@ -176,7 +195,7 @@ try {
   await see('Explore by note')
   await click('Search')
   await search('Dior + Vanilla')
-  await see('6 matches')
+  await see(count(['Vanilla'], undefined, 'Dior') + ' matches')
   await click('Collection')
   await click('Open Parfums de Marly Herod')
   await see('test-memo')

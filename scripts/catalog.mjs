@@ -1,25 +1,11 @@
-import { createHash } from 'node:crypto'
-import { writeFile, mkdir } from 'node:fs/promises'
+import { writeFile, rename } from 'node:fs/promises'
 import { parse } from 'csv-parse/sync'
-const version = '086769ecf1add770ea6646bd4d88d39f0e7cddeb'
-async function read(file, hash) {
-  const response = await fetch(
-    'https://raw.githubusercontent.com/Scento-com/perfume-dataset/' + version + '/' + file,
-  )
-  if (!response.ok) throw new Error(response.statusText)
-  const data = await response.text()
-  if (createHash('sha256').update(data).digest('hex') !== hash)
-    throw new Error('Unreviewed content: ' + file)
-  return data
-}
-const raw = await read(
-  'perfumes.jsonl',
-  '695d9e7b5a61bb482ab84e04ae82806ca684bd26fab95b2c8e2931b6d561dfe2',
-)
-const materials = parse(
-  await read('materials.csv', '9b342c803f0b370e96106a4dff0ae56f1f5340bdc82c6e32d180473a9f31764c'),
-  { columns: true },
-)
+import { enrich, verify, load, checkPhotos, pull, refreshEstimate } from './quality.mjs'
+const previous = await load('public/catalog.json')
+const daily = process.argv.includes('--daily')
+const lock = await load('catalog/source.json')
+const { version, raw, csv, nextLock } = await pull(lock, daily)
+const materials = parse(csv, { columns: true })
 const groups = {
   'Aromatic herb': 'Aromatic',
   Wood: 'Woody',
@@ -93,7 +79,6 @@ const items = raw
 // Overrides are scoped to one edition. Keep the original record link for comparison.
 const herod = items.find((i) => i.id === 'parfums-de-marly-herod')
 Object.assign(herod, {
-  art: 'herod',
   year: 2012,
   perfumers: ['Olivier Pescheux'],
   heart: ['Tobacco', 'Incense', 'Cistus', 'Osmanthus'],
@@ -103,7 +88,6 @@ Object.assign(herod, {
 herod.notes = [...herod.top, ...herod.heart, ...herod.base]
 const tom = items.find((i) => i.id === 'tom-ford-tobacco-vanille')
 Object.assign(tom, {
-  art: 'vanille',
   notes: [...new Set([...tom.notes, 'Vanilla'])],
   brandUrl: 'https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum',
 })
@@ -129,16 +113,31 @@ if (!items.some((i) => i.name === 'Naxos' && i.brand === 'Xerjoff'))
     provider: 'Xerjoff',
     url,
     brandUrl: url,
-    art: 'naxos',
   })
 for (const name of ['Cistus', 'Incense from Oman', 'Cashmere']) {
   if (!dictionary.some((i) => i.name === name))
     dictionary.push({ name, tags: [name === 'Cashmere' ? 'Woody' : 'Resinous'], aliases: [] })
 }
 if (new Set(items.map((i) => i.id)).size !== items.length) throw Error('Repeated id')
-await mkdir('public', { recursive: true })
-await writeFile(
-  'public/catalog.json',
-  JSON.stringify({ source: 'Scento', version, items, dictionary }),
-)
-console.log(items.length, 'fragrances,', dictionary.length, 'note labels')
+
+const photos = await load('catalog/photos.json')
+await checkPhotos(photos, daily)
+const reviewed = await load('catalog/reviewed.json')
+const editorial = await load('catalog/editorial.json')
+if (daily) await refreshEstimate(editorial)
+const candidate = enrich({ items, dictionary, version, photos, reviewed, editorial })
+verify(candidate, previous)
+const save = async (path, data, spaces = 2) => {
+  const text = JSON.stringify(data, null, spaces) + (spaces ? '\n' : '')
+  await writeFile(path + '.tmp', text)
+  await rename(path + '.tmp', path)
+}
+if (candidate.revision !== previous.revision) {
+  // A candidate date is displayed only by the deployed artifact. A check alone never advances it.
+  candidate.updated = new Date().toISOString()
+  await save('catalog/source.json', nextLock)
+  await save('catalog/editorial.json', editorial)
+  await save('public/catalog.json', candidate, 0)
+  console.log('Validated release candidate', candidate.revision)
+} else console.log('No catalog changes')
+console.log(items.length, 'records', dictionary.length, 'terms')

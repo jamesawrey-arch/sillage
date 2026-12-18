@@ -1,0 +1,1933 @@
+{
+  "tom-ford-tobacco-vanille": {
+    "brandUrl": "https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum",
+    "family": "Warm spicy",
+    "composition": [
+      [
+        "Tobacco",
+        "Ginger"
+      ],
+      [
+        "Spice",
+        "Tonka Bean"
+      ],
+      [
+        "Cocoa",
+        "Fruit"
+      ],
+      [
+        "Vanilla",
+        "Wood Sap"
+      ]
+    ],
+    "noteUrl": "https://www.selfridges.com/US/en/product/tom-ford-tobacco-vanille-eau-de-parfum-10ml_R04675224/",
+    "gender": "Unisex"
+  },
+  "tom-ford-oud-wood": {
+    "brandUrl": "https://www.tomfordbeauty.com/products/oud-wood-eau-de-parfum",
+    "family": "Woody",
+    "composition": [
+      [
+        "Rosewood",
+        "Cardamom",
+        "Chinese Pepper"
+      ],
+      [
+        "Oud",
+        "Sandalwood",
+        "Vetiver"
+      ],
+      [
+        "Vanilla",
+        "Amber"
+      ],
+      [
+        "Pink Pepper",
+        "Patchouli",
+        "Tonka Bean"
+      ]
+    ],
+    "noteUrl": "https://www.selfridges.com/GB/en/product/tom-ford-private-blend-oud-wood-eau-de-parfum-100ml_453-3001058-T1XG01/"
+  },
+  "tom-ford-oud-wood-parfum": {
+    "brandUrl": "https://www.tomfordbeauty.com/products/oud-wood-parfum",
+    "brand": "Tom Ford",
+    "name": "Oud Wood Parfum",
+    "concentration": "Parfum",
+    "family": "Woody",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Cardamom",
+        "Pink Pepper",
+        "Patchouli",
+        "Amber",
+        "Oud",
+        "Tonka Bean",
+        "Vanilla",
+        "Saffron"
+      ]
+    ]
+  },
+  "dior-sauvage-eau-de-toilette": {
+    "brandUrl": "https://www.dior.com/en_us/beauty/products/sauvage-eau-de-toilette-F068528009.html",
+    "family": "Citrus woody",
+    "composition": [
+      [
+        "Sichuan Pepper",
+        "Bergamot"
+      ],
+      [
+        "Lavender",
+        "Geranium",
+        "Ambroxan",
+        "Elemi",
+        "Woody notes"
+      ],
+      [
+        "Vetiver",
+        "Patchouli"
+      ]
+    ],
+    "gender": "Men",
+    "noteUrl": "https://www.theperfumeshop.com/dior/sauvage/eau-de-toilette-spray/p/65330EDTJU"
+  },
+  "dior-sauvage-eau-de-parfum": {
+    "brandUrl": "https://www.dior.com/en_us/beauty/products/sauvage-eau-de-parfum-E000000376.html",
+    "family": "Citrus amber",
+    "composition": [
+      [
+        "Bergamot"
+      ],
+      [
+        "Sichuan Pepper",
+        "Lavender",
+        "Star Anise"
+      ],
+      [
+        "Vanilla",
+        "Ambroxan"
+      ],
+      [
+        "Nutmeg"
+      ]
+    ],
+    "gender": "Men"
+  },
+  "dior-sauvage-parfum": {
+    "brandUrl": "https://www.dior.com/en_us/beauty/products/sauvage-parfum-C099600531.html",
+    "family": "Citrus woody",
+    "composition": [
+      [
+        "Mandarin",
+        "Bergamot"
+      ],
+      [
+        "Virginia Cedar",
+        "Sandalwood"
+      ],
+      [
+        "Vanilla Absolute"
+      ],
+      [
+        "Tonka Bean"
+      ]
+    ],
+    "gender": "Men",
+    "noteUrl": "https://www.theperfumeshop.com/dior/sauvage/parfum-spray/p/65330PRFJU"
+  },
+  "dior-sauvage-elixir": {
+    "brandUrl": "https://www.dior.com/en_int/beauty/products/sauvage-elixir-Y0996460.html",
+    "family": "Spicy woody",
+    "composition": [
+      [
+        "Grapefruit",
+        "Cinnamon",
+        "Nutmeg",
+        "Cardamom"
+      ],
+      [
+        "Lavender"
+      ],
+      [
+        "Amber",
+        "Licorice",
+        "Woody notes"
+      ],
+      [
+        "Vetiver",
+        "Patchouli"
+      ]
+    ],
+    "gender": "Men",
+    "noteUrl": "https://www.selfridges.com/GB/en/product/dior-sauvage-elixir_R03994169/"
+  },
+  "creed-aventus": {
+    "brandUrl": "https://creedboutique.com/products/aventus",
+    "family": "Woody",
+    "gender": "Men"
+  },
+  "creed-oud-zarian": {
+    "brandUrl": "https://creedboutique.com/products/oud-zarian",
+    "family": "Woody",
+    "composition": [
+      [
+        "Bergamot",
+        "Frankincense",
+        "Ginger",
+        "Spice"
+      ],
+      [
+        "Rose Centifolia"
+      ],
+      [
+        "Oud",
+        "Patchouli",
+        "Sandalwood",
+        "Myrrh",
+        "Licorice Root",
+        "Tonka Bean"
+      ]
+    ],
+    "gender": "Men",
+    "year": 2025,
+    "releaseUrl": "https://milled.com/creedfragrance/the-official-unveiling-introducing-oud-zarian-YX33XAqT7YzDUweA"
+  },
+  "initio-narcotic-delight": {
+    "brandUrl": "https://initioparfums.com/products/narcotic-delight",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Cherry",
+        "Cognac",
+        "Vanilla",
+        "Black Pepper",
+        "Pink Pepper",
+        "Tobacco",
+        "Hedione"
+      ]
+    ],
+    "year": 2024,
+    "releaseUrl": "https://www.pblmagazine.co.uk/launches/initio-parfums-prives-narcotic-delight"
+  },
+  "armaf-odyssey-spectra": {
+    "brandUrl": "https://armaf.com/products/armaf-odyssey-spectra-rainbow-edition",
+    "aliases": [
+      "Odyssey Spectra Rainbow Edition"
+    ],
+    "year": 2024,
+    "releaseUrl": "https://au.fragrancenet.com/cologne/armaf/armaf-odyssey-spectra/eau-de-parfum"
+  },
+  "mfk-baccarat-rouge-540": {
+    "brandUrl": "https://www.franciskurkdjian.com/us-en/p/baccarat-rouge-540-eau-de-parfum-10223021.html",
+    "family": "Woody amber",
+    "composition": [
+      [
+        "Jasmine",
+        "Saffron"
+      ],
+      [],
+      [],
+      [
+        "Ambergris",
+        "Woody notes",
+        "Ethyl Maltol"
+      ]
+    ],
+    "secondary": "Floral",
+    "perfumers": [
+      "Francis Kurkdjian"
+    ]
+  },
+  "jean-paul-gaultier-le-male-elixir": {
+    "brandUrl": "https://www.jeanpaulgaultier.com/ww/en/p/range-le-male/le-male-elixir-parfum-000000000065189083",
+    "concentration": "Parfum",
+    "gender": "Men",
+    "year": 2023,
+    "releaseUrl": "https://uploads.puig.com/uploads/PUIG_ANNUAL_REPORT_ENG_1dca199ff6.pdf#page=57"
+  },
+  "parfums-de-marly-layton": {
+    "brandUrl": "https://us.parfums-de-marly.com/products/layton"
+  },
+  "ysl-y-eau-de-parfum": {
+    "brandUrl": "https://www.yslbeautyus.com/fragrance/mens-fragrances/y/y-eau-de-parfum/3614272050358.html",
+    "family": "Fougère",
+    "composition": [
+      [
+        "Bergamot",
+        "Ginger",
+        "Apple"
+      ],
+      [
+        "Juniper",
+        "Sage",
+        "Geranium"
+      ],
+      [
+        "Vetiver",
+        "Frankincense"
+      ],
+      [
+        "Woody notes"
+      ]
+    ],
+    "noteUrl": "https://www.theperfumeshop.com/yves-saint-laurent/y/eau-de-parfum-spray/p/77190EDPJU",
+    "gender": "Men",
+    "perfumers": [
+      "Dominique Ropion"
+    ],
+    "year": 2018,
+    "releaseUrl": "https://au.fragrancenet.com/cologne/yves-saint-laurent/y/parfum"
+  },
+  "chanel-bleu-de-chanel-edt": {
+    "brandUrl": "https://pressroom.chanel.com/sites/10/chanel_ang_bleu_de_chanel_l_exclusif1.pdf#page=14",
+    "brand": "Chanel",
+    "name": "Bleu de Chanel",
+    "concentration": "Eau de Toilette",
+    "family": "Woody aromatic",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Citrus",
+        "Cedarwood"
+      ]
+    ],
+    "gender": "Men"
+  },
+  "chanel-bleu-de-chanel-edp": {
+    "brandUrl": "https://www.chanel.com/us/fragrance/p/107360/bleu-de-chanel-eau-de-parfum-spray/",
+    "brand": "Chanel",
+    "name": "Bleu de Chanel",
+    "concentration": "Eau de Parfum",
+    "family": "Woody aromatic",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Cedarwood",
+        "Sandalwood",
+        "Amber",
+        "Musk"
+      ]
+    ],
+    "gender": "Men",
+    "year": 2014,
+    "releaseUrl": "https://basenotes.com/articles/chanel-launch-eau-de-parfum-of-bleu-de-chanel.2906/"
+  },
+  "chanel-bleu-de-chanel-parfum": {
+    "brandUrl": "https://pressroom.chanel.com/sites/10/chanel_ang_bleu_de_chanel_l_exclusif1.pdf#page=14",
+    "brand": "Chanel",
+    "name": "Bleu de Chanel",
+    "concentration": "Parfum",
+    "family": "Woody aromatic",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Sandalwood",
+        "Cedarwood"
+      ]
+    ],
+    "gender": "Men"
+  },
+  "chanel-bleu-de-chanel-lexclusif": {
+    "brandUrl": "https://pressroom.chanel.com/sites/10/chanel_ang_bleu_de_chanel_l_exclusif1.pdf#page=14",
+    "brand": "Chanel",
+    "name": "Bleu de Chanel L’Exclusif",
+    "concentration": "Parfum",
+    "family": "Woody aromatic",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Sandalwood",
+        "Cistus",
+        "Amber"
+      ]
+    ],
+    "gender": "Men"
+  },
+  "chanel-coco-mademoiselle-edp": {
+    "brandUrl": "https://www.chanel.com/fr/parfums/p/116520/coco-mademoiselle-eau-de-parfum-vaporisateur/",
+    "brand": "Chanel",
+    "name": "Coco Mademoiselle",
+    "concentration": "Eau de Parfum",
+    "family": "Amber woody",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Orange",
+        "Jasmine",
+        "Rose",
+        "Patchouli",
+        "Vetiver"
+      ]
+    ]
+  },
+  "louis-vuitton-imagination": {
+    "brandUrl": "https://us.louisvuitton.com/eng-us/stories/imagination",
+    "brand": "Louis Vuitton",
+    "name": "Imagination",
+    "concentration": "Eau de Parfum",
+    "family": "Citrus",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Amber",
+        "Black Tea",
+        "Bergamot"
+      ]
+    ],
+    "perfumers": [
+      "Jacques Cavallier Belletrud"
+    ],
+    "year": 2021,
+    "releaseUrl": "https://www.youtube.com/watch?v=lNu9VE4UAAM"
+  },
+  "louis-vuitton-limmensite": {
+    "brandUrl": "https://us.louisvuitton.com/eng-us/products/limmensite-nvprod7340014v/LP0493",
+    "brand": "Louis Vuitton",
+    "name": "L’Immensité",
+    "concentration": "Eau de Parfum",
+    "family": "Citrus",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Ginger",
+        "Grapefruit",
+        "Amber"
+      ]
+    ]
+  },
+  "louis-vuitton-pacific-chill": {
+    "brandUrl": "https://us.louisvuitton.com/eng-us/products/pacific-chill-nvprod7220018v/LP0460",
+    "brand": "Louis Vuitton",
+    "name": "Pacific Chill",
+    "concentration": "Eau de Parfum",
+    "family": "Aromatic",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Blackcurrant",
+        "Coriander",
+        "Basil",
+        "Peppermint",
+        "Orange"
+      ]
+    ]
+  },
+  "hugo-boss-boss-bottled-edt": {
+    "brandUrl": "https://www.hugoboss.com/boss-bottled-eau-de-toilette-100ml/hbeu58000026_999.html",
+    "brand": "Hugo Boss",
+    "name": "Boss Bottled",
+    "concentration": "Eau de Toilette",
+    "family": "Woody spicy",
+    "composition": [
+      [
+        "Apple"
+      ],
+      [
+        "Cinnamon"
+      ],
+      [
+        "Woody notes"
+      ]
+    ],
+    "year": 1998,
+    "gender": "Men"
+  },
+  "hermes-terre-edt": {
+    "brandUrl": "https://www.hermes.com/us/en/product/terre-d-hermes-eau-de-toilette-V107748V0/",
+    "brand": "Hermès",
+    "name": "Terre d’Hermès",
+    "concentration": "Eau de Toilette",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Grapefruit",
+        "Cedarwood",
+        "Flint"
+      ]
+    ],
+    "year": 2006,
+    "perfumers": [
+      "Jean-Claude Ellena"
+    ]
+  },
+  "hermes-voyage-edt": {
+    "brandUrl": "https://www.hermes.com/us/en/product/voyage-d-hermes-eau-de-toilette-V107570V0/",
+    "brand": "Hermès",
+    "name": "Voyage d’Hermès",
+    "concentration": "Eau de Toilette",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Juniper",
+        "Cedarwood"
+      ]
+    ],
+    "year": 2010,
+    "perfumers": [
+      "Jean-Claude Ellena"
+    ]
+  },
+  "hermes-jardin-toit-edt": {
+    "brandUrl": "https://www.hermes.com/us/en/product/un-jardin-sur-le-toit-eau-de-toilette-V28105/",
+    "brand": "Hermès",
+    "name": "Un Jardin sur le Toit",
+    "concentration": "Eau de Toilette",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Apple Tree",
+        "Pear Tree"
+      ]
+    ],
+    "year": 2011,
+    "perfumers": [
+      "Jean-Claude Ellena"
+    ]
+  },
+  "hermes-jardin-lagune-edt": {
+    "brandUrl": "https://www.hermes.com/fr/fr/product/un-jardin-sur-la-lagune-eau-de-toilette-V100079V0/",
+    "brand": "Hermès",
+    "name": "Un Jardin sur la Lagune",
+    "concentration": "Eau de Toilette",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Magnolia",
+        "Pittosporum",
+        "Madonna Lily"
+      ]
+    ],
+    "year": 2019,
+    "perfumers": [
+      "Christine Nagel"
+    ]
+  },
+  "hermes-h24-edt": {
+    "brandUrl": "https://www.hermes.com/us/en/product/h24-eau-de-toilette-V101563V0/",
+    "brand": "Hermès",
+    "name": "H24",
+    "concentration": "Eau de Toilette",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Clary Sage",
+        "Narcissus",
+        "Rosewood",
+        "Sclarene"
+      ]
+    ],
+    "year": 2021,
+    "perfumers": [
+      "Christine Nagel"
+    ]
+  },
+  "versace-bright-crystal-edt": {
+    "brandUrl": "https://www.versace.com/us/en/women/accessories/fragrances-body-care/bright-crystal/SET_Fragrances_BrightCrystal.html",
+    "brand": "Versace",
+    "name": "Bright Crystal",
+    "concentration": "Eau de Toilette",
+    "family": "Floral",
+    "composition": [
+      [
+        "Yuzu",
+        "Iced Accord",
+        "Pomegranate"
+      ],
+      [
+        "Peony",
+        "Magnolia",
+        "Lotus"
+      ],
+      [
+        "Mahogany",
+        "Vegetal Amber",
+        "Musk"
+      ]
+    ]
+  },
+  "armaf-club-de-nuit-intense-man-edt": {
+    "brandUrl": "https://armaf.com/products/club-de-nuit-intense-man-4",
+    "brand": "Armaf",
+    "name": "Club de Nuit Intense Man",
+    "concentration": "Eau de Toilette",
+    "composition": [
+      [
+        "Lemon",
+        "Pineapple",
+        "Bergamot",
+        "Blackcurrant",
+        "Apple"
+      ],
+      [
+        "Birch",
+        "Jasmine",
+        "Rose"
+      ],
+      [
+        "Musk",
+        "Ambergris",
+        "Patchouli",
+        "Vanilla"
+      ]
+    ],
+    "gender": "Men"
+  },
+  "burberry-hero-elixir-de-parfum": {
+    "brandUrl": "https://www.prnewswire.com/news-releases/burberry-introduces-hero-elixir-de-parfum-302675311.html",
+    "brand": "Burberry",
+    "name": "Hero Elixir de Parfum",
+    "concentration": "Elixir de Parfum",
+    "family": "Woody amber",
+    "composition": [
+      [
+        "Tonka Bean",
+        "Vanilla"
+      ],
+      [
+        "Leather",
+        "Cedarwood"
+      ],
+      [],
+      [
+        "Amber"
+      ]
+    ],
+    "year": 2026,
+    "release": "2026-02-01",
+    "perfumers": [
+      "Aurélien Guichard"
+    ]
+  },
+  "kayali-boujee-kitty-caramel-milk-22": {
+    "brandUrl": "https://www.prnewswire.com/news-releases/kayali-launches-boujee-kitty-caramel-milk--22-eau-de-parfum-a-new-gourmand-fragrance-created-by-mona-kattan-302818048.html",
+    "brand": "Kayali",
+    "name": "Boujee Kitty Caramel Milk | 22",
+    "concentration": "Eau de Parfum",
+    "family": "Gourmand",
+    "composition": [
+      [
+        "Salted Caramel",
+        "Caramel Milk",
+        "Coconut"
+      ],
+      [
+        "White Chocolate",
+        "Vanilla Caviar",
+        "Marshmallow Fluff"
+      ],
+      [
+        "Musk",
+        "Caramel Santal",
+        "Kayali Signature Accord"
+      ]
+    ],
+    "year": 2026,
+    "release": "2026-07",
+    "perfumers": [
+      "Gabriela Chelariu"
+    ]
+  },
+  "ice-spice-in-ha-mood": {
+    "brandUrl": "https://www.prnewswire.com/news-releases/ice-spice-launches-her-debut-fragrance-in-ha-mood-302854650.html",
+    "brand": "Ice Spice",
+    "name": "In Ha Mood",
+    "concentration": "Eau de Parfum",
+    "family": "Floral fruity",
+    "composition": [
+      [
+        "Berry Fizz",
+        "Pear",
+        "Wild Raspberry"
+      ],
+      [],
+      [],
+      []
+    ],
+    "year": 2026,
+    "release": "2026-08-19",
+    "secondary": "Amber"
+  },
+  "tate-mcrae-tate-01": {
+    "brandUrl": "https://www.prnewswire.com/news-releases/global-icon-tate-mcrae-launches-namesake-fragrance-brand-in-partnership-with-scent-beauty-302896019.html",
+    "brand": "Tate McRae",
+    "name": "Tate 01",
+    "composition": [
+      [
+        "Bergamot",
+        "Clary Sage"
+      ],
+      [
+        "White Flowers"
+      ],
+      [
+        "Amber",
+        "Tonka Bean",
+        "Sandalwood",
+        "Soft Woods"
+      ]
+    ],
+    "year": 2026,
+    "release": "2026-10",
+    "concentration": "Eau de Parfum",
+    "releaseUrl": "https://scentbeauty.com/products/tate-01-eau-de-parfum-100ml-body-mist-us"
+  },
+  "kayali-yum-vanilla-cupcake-108": {
+    "brandUrl": "https://www.prnewswire.com/news-releases/kayali-serves-up-the-next-chapter-of-its-dessert-inspired-collection-with-yum-vanilla-cupcake--108-eau-de-parfum-302915326.html",
+    "brand": "Kayali",
+    "name": "Yum Vanilla Cupcake | 108",
+    "concentration": "Eau de Parfum",
+    "family": "Gourmand",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Lemon Sugar",
+        "White Caramel",
+        "Vanilla Frosting"
+      ]
+    ],
+    "year": 2026,
+    "release": "2026-10-30"
+  },
+  "scentbird-sunrise-on-the-reaping": {
+    "brandUrl": "https://www.prnewswire.com/news-releases/scentbird-and-drift-bring-the-world-of-the-hunger-games-to-life-through-scent-with-scentbird-x-the-hunger-games-sunrise-on-the-reaping-collection-302929800.html",
+    "brand": "Scentbird",
+    "name": "The Hunger Games: Sunrise on the Reaping",
+    "concentration": "Eau de Parfum",
+    "family": "Fruity woody",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Wild Berries",
+        "Apple Tree",
+        "Golden Daisy",
+        "Butterfly Bush",
+        "Meadow Moss"
+      ]
+    ],
+    "year": 2026,
+    "release": "2026-11-05",
+    "edition": "Limited edition"
+  },
+  "huda-beauty-easy-bake-intense": {
+    "brand": "Huda Beauty",
+    "name": "Easy Bake Intense",
+    "brandUrl": "https://www.prnewswire.com/news-releases/huda-beauty-enters-fragrance-after-redefining-makeup-shes-coming-for-fragrance-302763256.html",
+    "year": 2026,
+    "release": "2026-05",
+    "concentration": "Eau de Parfum",
+    "family": "Gourmand",
+    "composition": [
+      [
+        "Wild Cherry"
+      ],
+      [
+        "White Flowers",
+        "Cinnamon",
+        "Caramel Milk"
+      ],
+      [
+        "Bourbon Vanilla"
+      ]
+    ]
+  },
+  "chanel-no-5-edp": {
+    "brand": "Chanel",
+    "name": "N°5",
+    "aliases": [
+      "Chanel No 5",
+      "Chanel No. 5",
+      "Chanel Number 5",
+      "Chanel 5"
+    ],
+    "brandUrl": "https://www.chanel.com/us/fragrance/p/125430/n5-eau-de-parfum-spray/",
+    "concentration": "Eau de Parfum",
+    "year": 1986,
+    "perfumers": [
+      "Jacques Polge"
+    ],
+    "family": "Floral aldehydic",
+    "composition": [
+      [
+        "Citrus"
+      ],
+      [],
+      [],
+      [
+        "May Rose",
+        "Jasmine",
+        "Aldehydes",
+        "Bourbon Vanilla"
+      ]
+    ]
+  },
+  "wd-q140237028": {
+    "brandUrl": "https://www.jovoyparis.com/en/fruity/8798-ha-long-bay.html",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140237028",
+    "concentration": "Eau de Parfum",
+    "year": 2025,
+    "gender": "Unisex",
+    "name": "Ha Long Bay",
+    "brand": "Jovoy",
+    "composition": [
+      [
+        "Mango",
+        "Cardamom",
+        "Black Pepper"
+      ],
+      [
+        "Leather",
+        "Cedarwood",
+        "Nagarmotha"
+      ],
+      [
+        "Amberwood",
+        "Patchouli",
+        "Orcanox"
+      ],
+      []
+    ]
+  },
+  "wd-q140298435": {
+    "brandUrl": "https://us.memoparis.com/products/odeon-eau-de-parfum-75ml",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140298435",
+    "concentration": "Eau de Parfum",
+    "year": 2020,
+    "gender": "Unisex",
+    "name": "Odéon",
+    "brand": "Memo Paris",
+    "composition": [
+      [
+        "Rose Absolute",
+        "Candied Rose"
+      ],
+      [
+        "Sandalwood",
+        "Cashmeran",
+        "Patchouli"
+      ],
+      [
+        "Tonka Bean Absolute",
+        "Amber",
+        "Musk"
+      ],
+      []
+    ]
+  },
+  "wd-q140406909": {
+    "brandUrl": "https://borntostandout.com/en-us/products/gold-juice",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140406909",
+    "concentration": "Eau Intimité",
+    "year": 2025,
+    "perfumers": [
+      "Margaux Le Paih Guérin"
+    ],
+    "gender": "Unisex",
+    "name": "Gold Juice",
+    "brand": "BORNTOSTANDOUT",
+    "composition": [
+      [
+        "Rhubarb",
+        "Durian",
+        "Mango"
+      ],
+      [
+        "Osmanthus Absolute",
+        "White Flowers",
+        "Solar Notes"
+      ],
+      [
+        "Caramel",
+        "Almond",
+        "Guaiac Wood"
+      ],
+      []
+    ]
+  },
+  "wd-q140453489": {
+    "brandUrl": "https://organtale.com/products/organ-tale-printemps-eau-de-parfum",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140453489",
+    "concentration": "Eau de Parfum",
+    "year": 2024,
+    "perfumers": [
+      "Quentin Bisch"
+    ],
+    "gender": "Unisex",
+    "name": "Printemps",
+    "brand": "Organ Tale",
+    "composition": [
+      [
+        "Apple",
+        "Peach",
+        "Lemon"
+      ],
+      [
+        "Lily of the Valley",
+        "Jasmine",
+        "Honey"
+      ],
+      [
+        "Musk",
+        "Sandalwood",
+        "Transparent Woods"
+      ],
+      []
+    ]
+  },
+  "lattafa-khamrah": {
+    "brandUrl": "https://www.lattafa-usa.com/products/khamrah",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140499690",
+    "concentration": "Eau de Parfum",
+    "year": 2022,
+    "gender": "Unisex"
+  },
+  "wd-q140511997": {
+    "brandUrl": "https://www.unenuitnomade.com/extrait/chemin-d-amande/",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140511997",
+    "concentration": "Extrait de Parfum",
+    "perfumers": [
+      "Jérôme di Marino"
+    ],
+    "gender": "Unisex",
+    "name": "Chemin d'Amande",
+    "brand": "Une Nuit Nomade",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Almond",
+        "Wheat Absolute",
+        "Bourbon Vanilla"
+      ]
+    ]
+  },
+  "wd-q140611048": {
+    "brandUrl": "https://eauso.com/products/vanilla-embers",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140611048",
+    "concentration": "Eau de Parfum",
+    "year": 2022,
+    "perfumers": [
+      "Pascal Gaurin"
+    ],
+    "gender": "Unisex",
+    "name": "Vanilla Embers",
+    "brand": "Eauso Vert",
+    "composition": [
+      [
+        "Cardamom",
+        "Aquaflora"
+      ],
+      [
+        "Jasmine",
+        "Moroccan Orange Blossom"
+      ],
+      [
+        "Sandalwood",
+        "Turmeric",
+        "Vanilla"
+      ],
+      []
+    ]
+  },
+  "initio-blessed-baraka": {
+    "brandUrl": "https://us.initioparfums.com/products/blessed-baraka",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140825999",
+    "concentration": "Eau de Parfum",
+    "year": 2015,
+    "perfumers": [
+      "Alberto Morillas"
+    ],
+    "gender": "Unisex"
+  },
+  "juliette-has-a-gun-pear-inc": {
+    "brandUrl": "https://us.juliettehasagun.com/collections/all-products/products/pear-inc",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141098533",
+    "concentration": "Eau de Parfum",
+    "year": 2021,
+    "perfumers": [
+      "Romano Ricci"
+    ]
+  },
+  "juliette-has-a-gun-banana-rush": {
+    "brandUrl": "https://us.juliettehasagun.com/products/banana-rush",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141099119",
+    "concentration": "Eau de Parfum",
+    "year": 2026,
+    "gender": "Unisex"
+  },
+  "byredo-future-memories": {
+    "brandUrl": "https://www.byredo.com/us_en/p/future-memories-eau-de-parfum",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141099579",
+    "concentration": "Eau de Parfum",
+    "year": 2026,
+    "perfumers": [
+      "Quentin Bisch"
+    ],
+    "gender": "Unisex"
+  },
+  "wd-q141442739": {
+    "brandUrl": "https://serviette.nyc/products/byronic-hero",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141442739",
+    "concentration": "Eau de Parfum",
+    "perfumers": [
+      "Trey Taylor"
+    ],
+    "gender": "Unisex",
+    "name": "Byronic Hero",
+    "brand": "Serviette",
+    "composition": [
+      [
+        "Clove",
+        "Saffron"
+      ],
+      [
+        "Rose",
+        "Fir Balsam"
+      ],
+      [
+        "Oud",
+        "Patchouli",
+        "Diesel Exhaust"
+      ],
+      []
+    ]
+  },
+  "wd-q141482725": {
+    "brandUrl": "https://borntostandout.com/en-us/products/melon-malo",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141482725",
+    "concentration": "Extrait Extrême",
+    "year": 2026,
+    "perfumers": [
+      "Jordi Fernández"
+    ],
+    "gender": "Unisex",
+    "name": "Melón Malo",
+    "brand": "BORNTOSTANDOUT",
+    "composition": [
+      [
+        "Melon",
+        "Candied Ginger"
+      ],
+      [],
+      [],
+      []
+    ]
+  },
+  "wd-q141490815": {
+    "brandUrl": "https://www.karakashperfume.com/product/zamira-1009",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141490815",
+    "concentration": "Extrait de Parfum",
+    "perfumers": [
+      "Mohammad Tammam Mando"
+    ],
+    "gender": "Unisex",
+    "name": "Zamira",
+    "brand": "Karakash",
+    "composition": [
+      [
+        "Mandarin",
+        "Galbanum",
+        "Akigalawood",
+        "Saffron",
+        "Raspberry"
+      ],
+      [
+        "Chinese Osmanthus",
+        "Violet Leaf",
+        "Blackcurrant",
+        "Musk",
+        "Vanilla"
+      ],
+      [
+        "Sandalwood",
+        "Passionfruit",
+        "Patchouli",
+        "Pear",
+        "Sand"
+      ],
+      []
+    ]
+  },
+  "wd-q141595001": {
+    "brandUrl": "https://www.shopmissa.com/products/a2o-lab-pistachio-sundae-perfume",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141595001",
+    "year": 2025,
+    "name": "Pistachio Sundae",
+    "brand": "A₂O Lab",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Pistachio",
+        "Sandalwood",
+        "Marshmallow"
+      ]
+    ]
+  },
+  "wd-q141714299": {
+    "brandUrl": "https://ormondejayne.com/en-us/products/levant",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141714299",
+    "year": 2020,
+    "name": "Levant",
+    "brand": "Ormonde Jayne",
+    "composition": [
+      [
+        "Bergamot",
+        "Mandarin",
+        "Tangelo",
+        "Rose Petals"
+      ],
+      [
+        "Lily of the Valley",
+        "Peony",
+        "Orange Blossom",
+        "Jasmine"
+      ],
+      [
+        "Cedarwood",
+        "Amber",
+        "Musk"
+      ],
+      []
+    ]
+  },
+  "wd-q141751434": {
+    "brandUrl": "https://wearebraindead.com/products/50ml-maak-perfume-shroom-cola",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141751434",
+    "concentration": "Eau de Parfum",
+    "year": 2020,
+    "gender": "Unisex",
+    "name": "Shroom Cola",
+    "brand": "Brain Dead",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Mushroom",
+        "Cola",
+        "Neroli",
+        "Hinoki",
+        "Tobacco"
+      ]
+    ]
+  },
+  "wd-q141760078": {
+    "brandUrl": "https://wearebraindead.com/products/brain-dead-x-jeff-goldblum-goldblooming-perfume-50ml",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141760078",
+    "concentration": "Eau de Parfum",
+    "year": 2025,
+    "gender": "Unisex",
+    "name": "Goldblooming",
+    "brand": "Brain Dead",
+    "composition": [
+      [
+        "Sandalwood",
+        "Tobacco",
+        "Leather",
+        "White Musk"
+      ],
+      [
+        "Orris Root",
+        "Clary Sage",
+        "Tea Absolute"
+      ],
+      [
+        "Woody notes",
+        "Maple",
+        "Hazelnut",
+        "Suede",
+        "Saffron"
+      ],
+      []
+    ]
+  },
+  "wd-q141761243": {
+    "brandUrl": "https://borntostandout.com/en-us/products/saint-petal-copy",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141761243",
+    "concentration": "Extrait Extrême",
+    "year": 2026,
+    "perfumers": [
+      "Jordi Fernández"
+    ],
+    "gender": "Unisex",
+    "name": "Saint Petal",
+    "brand": "BORNTOSTANDOUT",
+    "composition": [
+      [
+        "Orange Blossom",
+        "Cumin",
+        "Bergamot",
+        "Dusty"
+      ],
+      [
+        "Jasmine Sambac",
+        "Coffee",
+        "Incense",
+        "Akigalawood"
+      ],
+      [
+        "Amyris",
+        "Vetiver",
+        "Cistus",
+        "Oud",
+        "Leather"
+      ],
+      []
+    ]
+  },
+  "wd-q141774515": {
+    "brandUrl": "https://trudon.com/us_en/perfumes-and-body/perfumes/eaux-de-parfum/45-degrees-perfume-100ml.html",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141774515",
+    "concentration": "Extrait de Parfum",
+    "year": 2025,
+    "perfumers": [
+      "Yann Vasnier"
+    ],
+    "gender": "Unisex",
+    "name": "45°",
+    "brand": "Trudon",
+    "composition": [
+      [
+        "Bergamot",
+        "Honey"
+      ],
+      [
+        "Vanilla Absolute",
+        "Georgywood",
+        "Madagascar Vanilla"
+      ],
+      [
+        "Benzoin",
+        "Vanillin"
+      ],
+      []
+    ]
+  },
+  "wd-q141775618": {
+    "brandUrl": "https://www.malinandgoetz.com/products/dark-rum-fragrance-edp",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141775618",
+    "concentration": "Eau de Parfum",
+    "year": 2017,
+    "gender": "Unisex",
+    "name": "Dark Rum",
+    "brand": "Malin+Goetz",
+    "composition": [
+      [
+        "Bergamot",
+        "Plum"
+      ],
+      [
+        "Leather",
+        "Rum",
+        "Vanilla"
+      ],
+      [
+        "Patchouli",
+        "Amber",
+        "Milk"
+      ],
+      [
+        "Anise"
+      ]
+    ]
+  },
+  "wd-q141775669": {
+    "brandUrl": "https://www.malinandgoetz.com/products/dark-rum-fragrance-oil",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141775669",
+    "concentration": "Perfume Oil",
+    "year": 2014,
+    "gender": "Unisex",
+    "name": "Dark Rum",
+    "brand": "Malin+Goetz",
+    "composition": [
+      [
+        "Bergamot",
+        "Plum"
+      ],
+      [
+        "Rum",
+        "Leather"
+      ],
+      [
+        "Amber",
+        "Patchouli",
+        "Milk"
+      ],
+      []
+    ]
+  },
+  "wd-q141795904": {
+    "brandUrl": "https://gleamperfume.com/products/espresso-please",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141795904",
+    "concentration": "Extrait de Parfum",
+    "year": 2023,
+    "perfumers": [
+      "Luca Gritti"
+    ],
+    "gender": "Unisex",
+    "name": "Espresso Please",
+    "brand": "Gleam",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Coffee",
+        "Hazelnut",
+        "Dark Chocolate",
+        "Tonka Bean",
+        "Musk"
+      ]
+    ]
+  },
+  "wd-q141795953": {
+    "brandUrl": "https://gleamperfume.com/products/vanilla-crush",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141795953",
+    "concentration": "Extrait de Parfum",
+    "year": 2023,
+    "perfumers": [
+      "Luca Gritti"
+    ],
+    "gender": "Unisex",
+    "name": "Vanilla Crush",
+    "brand": "Gleam",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Vanilla",
+        "Iris",
+        "Pear blossom",
+        "Burnt Sugar",
+        "White Musk"
+      ]
+    ]
+  },
+  "wd-q141828332": {
+    "brandUrl": "https://us.louisvuitton.com/eng-us/products/afternoon-swim-nvprod7330060v/LP0484",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141828332",
+    "year": 2019,
+    "perfumers": [
+      "Jacques Cavallier"
+    ],
+    "gender": "Unisex",
+    "name": "Afternoon Swim",
+    "brand": "Louis Vuitton",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Sicilian Orange",
+        "Bergamot",
+        "Mandarin"
+      ]
+    ]
+  },
+  "wd-q141828706": {
+    "brandUrl": "https://uae.swissarabian.com/products/oud-and-lychee",
+    "recordUrl": "https://www.wikidata.org/wiki/Q141828706",
+    "concentration": "Eau de Parfum",
+    "name": "Oud and Lychee",
+    "brand": "Swiss Arabian",
+    "composition": [
+      [
+        "Saffron",
+        "Lychee"
+      ],
+      [
+        "Rose",
+        "Peach",
+        "Raspberry"
+      ],
+      [
+        "Vanilla",
+        "Oud",
+        "Teak"
+      ],
+      []
+    ]
+  },
+  "wd-q142081786": {
+    "brandUrl": "https://theduabrand.com/products/smoked-hotness-of-white-milk",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142081786",
+    "concentration": "Extrait de Parfum",
+    "year": 2026,
+    "gender": "Unisex",
+    "name": "Smoked Hotness of White Milk",
+    "brand": "The Dua Brand",
+    "composition": [
+      [
+        "Shisha",
+        "Cinnamon",
+        "Caramel"
+      ],
+      [
+        "Tobacco",
+        "Immortelle",
+        "Honey",
+        "Coumarin"
+      ],
+      [
+        "Bourbon Vanilla",
+        "Patchouli",
+        "White Musk"
+      ],
+      []
+    ]
+  },
+  "wd-q142118381": {
+    "brandUrl": "https://manceraparfums.us/products/mochi-musk",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142118381",
+    "concentration": "Eau de Parfum",
+    "year": 2026,
+    "gender": "Unisex",
+    "name": "Mochi Musk",
+    "brand": "Mancera",
+    "composition": [
+      [
+        "Rice Powder",
+        "Pistachio",
+        "Brown Sugar"
+      ],
+      [
+        "Pistachio Ice Cream",
+        "Vanilla",
+        "Orris Root"
+      ],
+      [
+        "Soft Musk",
+        "Tonka Bean",
+        "Ambergris"
+      ],
+      []
+    ]
+  },
+  "wd-q142120470": {
+    "brandUrl": "https://us.essentialparfums.com/products/ambre-latte-eau-de-parfum-natural-spray-refillable-100-ml",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142120470",
+    "concentration": "Eau de Parfum",
+    "year": 2026,
+    "perfumers": [
+      "Jordi Fernández"
+    ],
+    "gender": "Unisex",
+    "name": "Ambre Latte",
+    "brand": "Essential Parfums",
+    "composition": [
+      [
+        "Almond milk",
+        "Roasted Tonka Bean"
+      ],
+      [
+        "Dulce De Leche",
+        "Vanilla",
+        "Benzoin",
+        "White Musk"
+      ],
+      [
+        "Ambrofix",
+        "Georgywood",
+        "Akigalawood",
+        "White Sandalwood"
+      ],
+      []
+    ]
+  },
+  "wd-q142126787": {
+    "brandUrl": "https://us.essentialparfums.com/products/orange-x-santal-eau-de-parfum-refillable-spray-100-ml",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142126787",
+    "concentration": "Eau de Parfum",
+    "year": 2018,
+    "perfumers": [
+      "Natalie Gracia-Cetto"
+    ],
+    "gender": "Unisex",
+    "name": "Orange x Santal",
+    "brand": "Essential Parfums",
+    "composition": [
+      [
+        "Bigarade",
+        "Basil"
+      ],
+      [],
+      [
+        "Oakmoss",
+        "Cypress Wood",
+        "Australian Sandalwood"
+      ],
+      []
+    ]
+  },
+  "wd-q142130311": {
+    "brandUrl": "https://bohobocoperfume.us/en_GB/p/ETERNAL-LILY-%E2%80%A2-AMBER/41",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142130311",
+    "concentration": "Extrait de Parfum",
+    "year": 2022,
+    "gender": "Unisex",
+    "name": "Eternal Lily Amber",
+    "brand": "Bohoboco",
+    "composition": [
+      [
+        "Sicilian Mandarin Orange",
+        "Granny Smith Apple"
+      ],
+      [
+        "Lilies",
+        "Turkish Rose",
+        "Jasmine"
+      ],
+      [
+        "Indonesian Patchouli",
+        "Amber",
+        "Madagascar Vanilla"
+      ],
+      []
+    ]
+  },
+  "wd-q142229842": {
+    "brandUrl": "https://blndrgrphy.com/products/santal-painkiller",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142229842",
+    "concentration": "Extrait de Parfum",
+    "year": 2024,
+    "perfumers": [
+      "Margaux Le Paih Guérin",
+      "Flair"
+    ],
+    "name": "Santal Painkiller",
+    "brand": "BLNDGRPHY",
+    "composition": [
+      [
+        "Cinnamon",
+        "Cardamom",
+        "Nutmeg"
+      ],
+      [
+        "Plum",
+        "Pineapple",
+        "Coconut",
+        "Sandalwood"
+      ],
+      [
+        "ISO E Super",
+        "Ambroxan",
+        "Rum",
+        "Cade"
+      ],
+      []
+    ]
+  },
+  "wd-q142242662": {
+    "brandUrl": "https://byza.com/products/passion-pit",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142242662",
+    "concentration": "Extrait de Parfum",
+    "perfumers": [
+      "Jeffrey Lee"
+    ],
+    "name": "Passion Pit",
+    "brand": "BYZA",
+    "composition": [
+      [
+        "Peach",
+        "Blood Orange",
+        "Cardamom",
+        "Heliotrope"
+      ],
+      [
+        "Rum",
+        "Cognac",
+        "Davana",
+        "Jasmine"
+      ],
+      [
+        "Vanilla",
+        "Indonesian Patchouli",
+        "Tonka Bean",
+        "Sandalwood",
+        "Benzoin",
+        "Cashmeran",
+        "Styrax",
+        "Labdanum",
+        "Vetiver"
+      ],
+      []
+    ]
+  },
+  "wd-q142294536": {
+    "brandUrl": "https://www.aromaconcepts.com/products/echelon-soleil",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142294536",
+    "concentration": "Eau de Parfum",
+    "gender": "Unisex",
+    "name": "Echelon Soleil",
+    "brand": "Aroma Concepts",
+    "composition": [
+      [
+        "Lemon",
+        "Blackcurrant"
+      ],
+      [
+        "Violet",
+        "Jasmine",
+        "White Flowers"
+      ],
+      [
+        "Oakmoss",
+        "Vetiver",
+        "Cedarwood",
+        "Tonka Bean"
+      ],
+      []
+    ]
+  },
+  "initio-side-effect": {
+    "brandUrl": "https://us.initioparfums.com/products/side-effect",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142590810",
+    "concentration": "Eau de Parfum",
+    "year": 2016,
+    "gender": "Unisex"
+  },
+  "wd-q142640426": {
+    "brandUrl": "https://www.grittifragrances.com/products/siracusa-dgt00606",
+    "recordUrl": "https://www.wikidata.org/wiki/Q142640426",
+    "concentration": "Eau de Parfum",
+    "year": 2023,
+    "perfumers": [
+      "Luca Gritti"
+    ],
+    "gender": "Unisex",
+    "name": "Siracusa",
+    "brand": "Gritti",
+    "composition": [
+      [
+        "Almond",
+        "Palm Leaf",
+        "Lemon Blossom"
+      ],
+      [
+        "Tiaré",
+        "Creamy Note",
+        "Vanilla"
+      ],
+      [
+        "Solar Notes",
+        "Sandalwood",
+        "White Musk"
+      ],
+      []
+    ]
+  },
+  "wd-q138313741": {
+    "brandUrl": "https://www.grittifragrances.com/products/because-i-m-free-dge00683",
+    "recordUrl": "https://www.wikidata.org/wiki/Q138313741",
+    "year": 2023,
+    "gender": "Unisex",
+    "name": "Because I'm Free",
+    "brand": "Gritti",
+    "composition": [
+      [
+        "Candied Fruit",
+        "Petitgrain",
+        "Almond Blossom"
+      ],
+      [
+        "Jasmine",
+        "Tuberose",
+        "Banana Blossom"
+      ],
+      [
+        "Amber",
+        "Caramel",
+        "Vanilla"
+      ],
+      []
+    ]
+  },
+  "wd-q138576966": {
+    "brandUrl": "https://us.nishane.com/product/wulong-cha-x/",
+    "recordUrl": "https://www.wikidata.org/wiki/Q138576966",
+    "concentration": "Extrait de Parfum",
+    "year": 2023,
+    "gender": "Unisex",
+    "name": "Wūlóng Chá X",
+    "brand": "Nishane",
+    "composition": [
+      [
+        "Bergamot",
+        "Yuzu",
+        "Litsea Cubeba",
+        "Mandarin"
+      ],
+      [
+        "Magnolia",
+        "Thyme Oil",
+        "Green Tea"
+      ],
+      [
+        "Musk",
+        "Fig"
+      ],
+      []
+    ]
+  },
+  "wd-q138701281": {
+    "brandUrl": "https://www.escentric.com/en-us/products/molecule-03-100ml",
+    "recordUrl": "https://www.wikidata.org/wiki/Q138701281",
+    "concentration": "Eau de Toilette",
+    "year": 2010,
+    "perfumers": [
+      "Geza Schön"
+    ],
+    "name": "Molecule 03",
+    "brand": "Escentric Molecules",
+    "composition": [
+      [],
+      [],
+      [],
+      [
+        "Vetiveryl Acetate"
+      ]
+    ]
+  },
+  "wd-q138766540": {
+    "brandUrl": "https://www.lattafa-usa.com/products/opulent-dubai",
+    "recordUrl": "https://www.wikidata.org/wiki/Q138766540",
+    "concentration": "Eau de Parfum",
+    "year": 2025,
+    "gender": "Unisex",
+    "name": "Opulent Dubai",
+    "brand": "Lattafa",
+    "composition": [
+      [
+        "Lemon",
+        "Ginger",
+        "Grapefruit",
+        "Mango"
+      ],
+      [
+        "Jasmine",
+        "Violet",
+        "Cedarwood"
+      ],
+      [
+        "Ambergris",
+        "Woody notes",
+        "Oakmoss",
+        "Benzoin"
+      ],
+      []
+    ]
+  },
+  "wd-q138773649": {
+    "brandUrl": "https://navitusparfums.com/product/virtus/",
+    "recordUrl": "https://www.wikidata.org/wiki/Q138773649",
+    "concentration": "Extrait de Parfum",
+    "year": 2019,
+    "perfumers": [
+      "Bertrand Duchaufour"
+    ],
+    "gender": "Unisex",
+    "name": "Virtus",
+    "brand": "Navitus Parfums",
+    "composition": [
+      [
+        "Bergamot",
+        "Cardamom",
+        "Davana",
+        "Nutmeg",
+        "Saffron"
+      ],
+      [
+        "Honey",
+        "Beeswax Absolute",
+        "Mango",
+        "Fig Milk",
+        "Cinnamon",
+        "Clary Sage"
+      ],
+      [
+        "Tobacco",
+        "Patchouli",
+        "Vanilla",
+        "Labdanum Absolute",
+        "Musk",
+        "Ambergris",
+        "Benzoin",
+        "Driftwood"
+      ],
+      []
+    ]
+  },
+  "wd-q138867078": {
+    "brandUrl": "https://nettenyc.com/products/pear-jam-eau-de-parfum-25",
+    "recordUrl": "https://www.wikidata.org/wiki/Q138867078",
+    "concentration": "Eau de Parfum",
+    "year": 2024,
+    "gender": "Unisex",
+    "name": "Pear Jam",
+    "brand": "Nette",
+    "composition": [
+      [
+        "Koji Pear Note",
+        "Calabrian Bergamot",
+        "Blackcurrant",
+        "Raspberry"
+      ],
+      [
+        "Rose Water",
+        "Osmanthus",
+        "Jasmine Sambac"
+      ],
+      [
+        "Ambrette Seed",
+        "Patchouli",
+        "Akigalawood",
+        "White Peach"
+      ],
+      []
+    ]
+  },
+  "wd-q139250750": {
+    "brandUrl": "https://www.parfumsartimique.com/en/pagina-prodotto/jasmin-gyokuro",
+    "recordUrl": "https://www.wikidata.org/wiki/Q139250750",
+    "concentration": "Eau de Parfum",
+    "year": 2023,
+    "name": "Jasmin Gyokuro",
+    "brand": "Parfums Artimique",
+    "composition": [
+      [
+        "Calabrian Bergamot",
+        "Green Tea",
+        "Williams Pear"
+      ],
+      [
+        "Jasmine",
+        "Tuberose",
+        "Tiaré"
+      ],
+      [
+        "Haitian Vetiver",
+        "Musk",
+        "Angelica Root"
+      ],
+      []
+    ]
+  },
+  "wd-q139265288": {
+    "brandUrl": "https://www.4160tuesdays.com/4160tuesdaysscentshop/prod_6565634-Take-Me-To-The-River-100ml-Eau-de-Parfum.html",
+    "recordUrl": "https://www.wikidata.org/wiki/Q139265288",
+    "concentration": "Eau de Parfum",
+    "year": 2018,
+    "perfumers": [
+      "Sarah McCartney"
+    ],
+    "gender": "Unisex",
+    "name": "Take Me to the River",
+    "brand": "4160 Tuesdays",
+    "composition": [
+      [
+        "Rum",
+        "Rose",
+        "Wine"
+      ],
+      [
+        "Patchouli",
+        "Beeswax",
+        "Tobacco"
+      ],
+      [
+        "Musk",
+        "Amber",
+        "Leather"
+      ],
+      []
+    ]
+  },
+  "wd-q139903229": {
+    "brandUrl": "https://ormondejayne.com/en-us/products/bijou-zafran",
+    "recordUrl": "https://www.wikidata.org/wiki/Q139903229",
+    "concentration": "Eau de Parfum",
+    "year": 2026,
+    "gender": "Unisex",
+    "name": "Bijou Zafran",
+    "brand": "Ormonde Jayne",
+    "composition": [
+      [
+        "Saffron",
+        "Pear"
+      ],
+      [
+        "Nagarmotha",
+        "Iris",
+        "Benzoin"
+      ],
+      [
+        "Patchouli",
+        "Ambroxan",
+        "Musk",
+        "Sandalwood"
+      ],
+      []
+    ]
+  },
+  "wd-q140075144": {
+    "brandUrl": "https://sphinxfragrances.com/products/horchata-de-vanille",
+    "recordUrl": "https://www.wikidata.org/wiki/Q140075144",
+    "concentration": "Extrait de Parfum",
+    "year": 2022,
+    "gender": "Unisex",
+    "name": "Horchata de Vanille",
+    "brand": "Sphinx Fragrances",
+    "composition": [
+      [
+        "Cinnamon",
+        "Vanilla"
+      ],
+      [
+        "Milk"
+      ],
+      [
+        "Rice",
+        "Horchata"
+      ],
+      []
+    ]
+  }
+}

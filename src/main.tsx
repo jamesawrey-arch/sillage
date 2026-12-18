@@ -24,8 +24,17 @@ import {
   empty,
   norm,
 } from './engine.ts'
-import { type State, type Online, openLibrary, initial, persist, backup, restore } from './data.ts'
-import { type Actions, WindowList, Sheet, Link, Credit } from './ui'
+import {
+  type State,
+  type Online,
+  openLibrary,
+  initial,
+  persist,
+  backup,
+  restore,
+  reconcile,
+} from './data.ts'
+import { type Actions, WindowList, Sheet, Link, Credit, configureMedia } from './ui'
 import { type PageProps, Discover, Detail, Comparison, EntryEditor } from './pages'
 import { SearchPage, Notes } from './Search'
 import './style.css'
@@ -149,12 +158,23 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
   useEffect(() => {
     if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
     const had = !!navigator.serviceWorker.controller
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
+    let registration: ServiceWorkerRegistration | undefined
+    let disposed = false
+    const reload = () => {
       if (had) location.reload()
-    })
+    }
+    const poll = () => {
+      if (!document.hidden && navigator.onLine) registration?.update().catch(() => {})
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', reload)
+    document.addEventListener('visibilitychange', poll)
+    window.addEventListener('online', poll)
+    const timer = setInterval(poll, 60 * 60 * 1000)
     navigator.serviceWorker
       .register('./sw.js', { updateViaCache: 'none' })
       .then((r) => {
+        if (disposed) return
+        registration = r
         if (r.waiting && had) install(r.waiting)
         r.onupdatefound = () => {
           const w = r.installing
@@ -164,7 +184,16 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
             }
         }
       })
-      .catch(() => setError('Offline installation failed. Reopen on a stable connection.'))
+      .catch(() => {
+        if (!had) setError('Offline installation failed. Reopen on a stable connection.')
+      })
+    return () => {
+      disposed = true
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', poll)
+      window.removeEventListener('online', poll)
+      navigator.serviceWorker.removeEventListener('controllerchange', reload)
+    }
   }, [])
   const prev = useRef(seed)
   useLayoutEffect(() => {
@@ -253,7 +282,9 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
   }
   const actions: Actions = { shelf: state.shelf, open, toggle }
   const props: PageProps = { actions, all, state, go, find, byId }
-  const p = path.startsWith('fragrance/') ? byId.get(path.slice(10)) : undefined
+  const p = path.startsWith('fragrance/')
+    ? byId.get(catalog.redirects[path.slice(10)] || path.slice(10))
+    : undefined
   const settings = () => show('Settings & backups')
   function compare() {
     if (!p) return
@@ -285,7 +316,7 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
         )
       )
         return
-      change(next)
+      change(reconcile(next, catalog.redirects))
       notify('Collection imported')
       show('')
       select('All')
@@ -316,9 +347,9 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
           </p>
         )}
         {update && (
-          <button className="primary w-full" onClick={() => update.postMessage('activate')}>
-            Install available update
-          </button>
+          <aside className="upgrade" role="status">
+            Update available<button onClick={() => update.postMessage('activate')}>Update</button>
+          </aside>
         )}
         {path === 'Discover' ? (
           <Discover
@@ -413,7 +444,7 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
               </div>
             ) : (
               <>
-                {collection.some((i) => i.provider === '10ML') && <Credit />}
+                {collection.some((i) => i.editorial || i.provider === '10ML') && <Credit />}
                 <WindowList
                   items={collection}
                   actions={actions}
@@ -465,6 +496,7 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
           <Detail
             {...props}
             p={p}
+            rate={(rating) => save(p, { ...(state.shelf[p.id] || empty), rating })}
             back={back}
             edit={() => show('My collection')}
             compare={compare}
@@ -532,26 +564,58 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
                 />
               </label>
               <PhoneGuide />
-              <h3>Data &amp; privacy</h3>
-              <p>
-                {catalog.items.length.toLocaleString()} built-in records · {state.saved.length}{' '}
-                online profiles saved. Personal lists and history remain in this browser. Online
-                sends your search filters to 10ML. Each opened online profile is stored on this
-                device as a separate source record.
-              </p>
-              <p>
-                Adapted from <Link href="https://www.scento.com/perfume-database">Scento</Link> ·
-                October 29, 2026 ·{' '}
-                <Link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Link>.
-                Categories and aliases normalized, with individual brand corrections. Descriptors
-                differ from measured accords.
-              </p>
-              <Credit />
-              <p>
-                Concept images illustrate three bottles. Other records use note artwork. The
-                catalogs overlap and may contain alternate editions. Missing information is never
-                treated as a zero rating.
-              </p>
+              <h3>Database</h3>
+              <dl>
+                <div>
+                  <dt>Fragrances</dt>
+                  <dd>{catalog.items.length.toLocaleString()}</dd>
+                </div>
+                <div>
+                  <dt>Brands</dt>
+                  <dd>{new Set(catalog.items.map((p) => p.brand)).size}</dd>
+                </div>
+                <div>
+                  <dt>Notes</dt>
+                  <dd>{new Set(catalog.items.flatMap((p) => p.notes)).size}</dd>
+                </div>
+                <div>
+                  <dt>Catalog update</dt>
+                  <dd>
+                    {new Date(catalog.updated).toLocaleDateString(undefined, {
+                      dateStyle: 'medium',
+                    })}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Sillage</dt>
+                  <dd>1.1.0 · {catalog.revision.slice(0, 7)}</dd>
+                </div>
+              </dl>
+              <details className="provenance">
+                <summary>Data, photography &amp; privacy</summary>
+                <p>
+                  Adapted from{' '}
+                  <Link href="https://www.scento.com/perfume-database">
+                    Scento Team, scento.com
+                  </Link>{' '}
+                  ·<Link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Link>.
+                  Normalized records with brand and retailer corrections, plus{' '}
+                  <Link href="https://www.wikidata.org/wiki/Wikidata:Licensing">
+                    Wikidata (CC0)
+                  </Link>{' '}
+                  with product references. Editorial descriptions and performance estimates are
+                  separate from personal ratings.
+                </p>
+                <Credit />
+                <p>
+                  Photography from Open Beauty Facts and Wikimedia Commons.{' '}
+                  <Link href="credits.txt">Photo credits and licenses</Link>
+                </p>
+                <p>
+                  Personal lists and history stay on this device. Online search sends filters to
+                  10ML. {state.saved.length} online profiles saved separately.
+                </p>
+              </details>
               <button
                 className="gold link"
                 onClick={() => {
@@ -585,14 +649,21 @@ function App({ catalog, seed, storage }: { catalog: Catalog; seed: State; storag
 }
 const root = createRoot(document.getElementById('root')!)
 Promise.all([
-  fetch('catalog.json').then((r) => {
+  fetch('catalog.json', { cache: 'no-cache' }).then((r) => {
     if (!r.ok) throw Error()
     return r.json()
   }),
   openLibrary().catch(() => null),
 ])
   .then(([catalog, state]) => {
-    root.render(<App catalog={catalog} seed={state || initial} storage={!!state} />)
+    configureMedia(catalog)
+    root.render(
+      <App
+        catalog={catalog}
+        seed={reconcile(state || initial, catalog.redirects || {})}
+        storage={!!state}
+      />,
+    )
   })
   .catch(() =>
     root.render(

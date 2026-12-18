@@ -1,0 +1,219 @@
+{
+  "tom-ford-tobacco-vanille": {
+    "id": "tom-ford-private-blend-tobacco-vanille-edp",
+    "name": "Tobacco Vanille",
+    "house": "Tom Ford",
+    "concentration": "EDP",
+    "gender": "unisex",
+    "accords": [
+      "tobacco",
+      "vanilla",
+      "spicy",
+      "sweet",
+      "woody"
+    ],
+    "longevity": 5,
+    "projection": 4,
+    "year": 2007,
+    "perfumers": [
+      "Olivier Gillotin"
+    ]
+  },
+  "tom-ford-oud-wood": {
+    "id": "tom-ford-private-blend-oud-wood-edp",
+    "name": "Oud Wood",
+    "house": "Tom Ford",
+    "concentration": "EDP",
+    "gender": "unisex",
+    "accords": [
+      "oud",
+      "woody",
+      "spicy",
+      "amber",
+      "vanilla"
+    ],
+    "longevity": 4,
+    "projection": 3,
+    "year": 2007,
+    "perfumers": [
+      "Richard Herpin"
+    ]
+  },
+  "dior-sauvage-elixir": {
+    "id": "dior-sauvage-elixir",
+    "name": "Sauvage Elixir",
+    "house": "Dior",
+    "concentration": "Elixir",
+    "gender": "men",
+    "accords": [
+      "spicy",
+      "warm spicy",
+      "woody",
+      "lavender",
+      "sweet"
+    ],
+    "longevity": 5,
+    "projection": 5,
+    "year": 2021,
+    "perfumers": [
+      "François Demachy"
+    ]
+  },
+  "dior-sauvage-eau-de-toilette": {
+    "id": "dior-sauvage-edt",
+    "name": "Sauvage Eau de Toilette",
+    "house": "Dior",
+    "concentration": "EDT",
+    "gender": "men",
+    "accords": [
+      "fresh",
+      "spicy",
+      "woody",
+      "amber",
+      "citrus"
+    ],
+    "longevity": 4,
+    "projection": 5,
+    "year": 2015,
+    "perfumers": [
+      "François Demachy"
+    ]
+  },
+  "dior-sauvage-eau-de-parfum": {
+    "id": "dior-sauvage-edp",
+    "name": "Sauvage Eau de Parfum",
+    "house": "Dior",
+    "concentration": "EDP",
+    "gender": "men",
+    "accords": [
+      "fresh",
+      "spicy",
+      "woody",
+      "sweet",
+      "amber"
+    ],
+    "longevity": 4,
+    "projection": 4,
+    "year": 2018,
+    "perfumers": [
+      "François Demachy"
+    ]
+  },
+  "dior-sauvage-parfum": {
+    "id": "dior-sauvage-parfum",
+    "name": "Sauvage Parfum",
+    "house": "Dior",
+    "concentration": "Parfum",
+    "gender": "men",
+    "accords": [
+      "sweet",
+      "amber",
+      "woody",
+      "spicy",
+      "lavender"
+    ],
+    "longevity": 5,
+    "projection": 4,
+    "year": 2019,
+    "perfumers": [
+      "François Demachy"
+    ]
+  },
+  "creed-aventus": {
+    "id": "creed-aventus-edp",
+    "name": "Aventus",
+    "house": "Creed",
+    "concentration": "EDP",
+    "gender": "men",
+    "accords": [
+      "fruity",
+      "woody",
+      "smoky",
+      "musky",
+      "fresh"
+    ],
+    "longevity": 4,
+    "projection": 4,
+    "year": 2010
+  },
+  "parfums-de-marly-layton": {
+    "id": "parfums-de-marly-layton-edp",
+    "name": "Layton",
+    "house": "Parfums de Marly",
+    "concentration": "EDP",
+    "gender": "men",
+    "accords": [
+      "apple",
+      "vanilla",
+      "spicy",
+      "woody",
+      "floral"
+    ],
+    "longevity": 5,
+    "projection": 4,
+    "year": 2016,
+    "perfumers": [
+      "Hamid Merati-Kashani"
+    ]
+  },
+  "mfk-baccarat-rouge-540": {
+    "id": "maison-francis-kurkdjian-baccarat-rouge-540-edp",
+    "name": "Baccarat Rouge 540",
+    "house": "Maison Francis Kurkdjian",
+    "concentration": "EDP",
+    "gender": "unisex",
+    "accords": [
+      "amber",
+      "woody",
+      "sweet",
+      "floral",
+      "musky"
+    ],
+    "longevity": 5,
+    "projection": 5,
+    "year": 2015,
+    "perfumers": [
+      "Francis Kurkdjian"
+    ]
+  },
+  "parfums-de-marly-herod": {
+    "id": "parfums-de-marly-herod-edp",
+    "name": "Herod",
+    "house": "Parfums de Marly",
+    "concentration": "EDP",
+    "gender": "men",
+    "accords": [
+      "tobacco",
+      "vanilla",
+      "spicy",
+      "woody",
+      "sweet"
+    ],
+    "longevity": 4,
+    "projection": 3,
+    "year": 2012,
+    "perfumers": [
+      "Olivier Pescheux"
+    ]
+  },
+  "xerjoff-naxos": {
+    "id": "xerjoff-naxos-edp",
+    "name": "Naxos",
+    "house": "Xerjoff",
+    "concentration": "EDP",
+    "gender": "unisex",
+    "accords": [
+      "honey",
+      "tobacco",
+      "vanilla",
+      "spicy",
+      "floral"
+    ],
+    "longevity": 5,
+    "projection": 4,
+    "year": 2015,
+    "perfumers": [
+      "Chris Maurice"
+    ]
+  }
+}

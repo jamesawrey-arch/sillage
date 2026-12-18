@@ -4,9 +4,20 @@ export type Perfume = {
   id: string
   name: string
   brand: string
-  provider: '10ML' | 'Scento' | 'Xerjoff'
+  provider: '10ML' | 'Scento' | 'Xerjoff' | 'House'
   url: string
-  art?: 'herod' | 'vanille' | 'naxos'
+  edition?: string
+  aliases?: string[]
+  editorial?: string
+  sourceFamily?: string
+  sourceSecondary?: string
+  recordUrl?: string
+  releaseUrl?: string
+  noteUrl?: string
+  release?: string
+  photoSource?: string
+  ratings?: number
+  accordStrengths?: Record<string, number>
   brandUrl?: string
   credit?: string
   image?: string
@@ -31,7 +42,14 @@ export type Perfume = {
   projection?: number
   sillage?: number
 }
-export type Catalog = { items: Perfume[]; dictionary: Tag[] }
+export type Catalog = {
+  revision: string
+  updated: string
+  noteImages: Record<string, string>
+  redirects: Record<string, string>
+  items: Perfume[]
+  dictionary: Tag[]
+}
 export type Chip = {
   key: Layer | 'brand' | 'family' | 'accord' | 'text'
   value: string
@@ -51,6 +69,36 @@ export const norm = (s: string) =>
     .trim()
 export const label = (s: string) => s.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase())
 export const values = (p: Perfume) => [...new Set([...p.notes, ...p.top, ...p.heart, ...p.base])]
+export const additional = (p: Perfume) =>
+  values(p).filter((n) => ![...p.top, ...p.heart, ...p.base].includes(n))
+export function noteGroups(p: Perfume) {
+  const rows = (['top', 'heart', 'base'] as const)
+    .filter((k) => p[k].length)
+    .map((k) => ({ title: layerNames[k] + ' Notes', notes: [...new Set(p[k])] }))
+  const extra = additional(p)
+  if (extra.length)
+    rows.push({ title: rows.length ? 'Additional Notes' : 'Fragrance Notes', notes: extra })
+  return rows
+}
+const houseNames: Record<string, string[]> = {
+  'Dolce&Gabbana': ['D&G', 'Dolce and Gabbana', 'DG'],
+  'Yves Saint Laurent': ['YSL'],
+  'Maison Francis Kurkdjian': ['MFK'],
+  'Jean Paul Gaultier': ['JPG'],
+  'Parfums de Marly': ['PDM'],
+  'Louis Vuitton': ['LV'],
+  Dior: ['Christian Dior'],
+  Rabanne: ['Paco Rabanne'],
+  'Initio Parfums Prives': ['Initio'],
+  'Giorgio Armani': ['Armani'],
+  'Tom Ford': ['TF'],
+}
+const codes: Record<string, string> = {
+  'Eau de Toilette': 'EDT',
+  'Eau de Parfum': 'EDP',
+  'Eau de Cologne': 'EDC',
+  Extrait: 'Extrait de Parfum',
+}
 export const isNote = (c: Chip) => layers.includes(c.key as Layer)
 export const same = (a: Chip, b: Chip) => a.key === b.key && norm(a.value) === norm(b.value)
 export const sorts = {
@@ -111,6 +159,17 @@ export function createIndex({ items, dictionary }: Catalog) {
   const titles = items.map((p, i) => {
     add(i, 'text', p.name)
     add(i, 'brand', p.brand)
+    for (const alias of houseNames[p.brand] || []) {
+      aliases.set(norm(alias), { key: 'brand', value: p.brand })
+      for (const w of norm(alias).split(' ')) put('word', w, i)
+    }
+    for (const alias of p.aliases || []) add(i, 'text', alias)
+    if (p.concentration) {
+      for (const w of norm(p.concentration).split(' ')) put('word', w, i)
+      if (codes[p.concentration]) put('word', norm(codes[p.concentration]), i)
+    }
+    if (p.sourceFamily) add(i, 'family', p.sourceFamily)
+    if (p.sourceSecondary) add(i, 'family', p.sourceSecondary)
     add(i, 'family', p.family)
     if (p.secondary) add(i, 'family', p.secondary)
     for (const k of layers) for (const n of k === 'notes' ? values(p) : p[k]) add(i, k, n)
@@ -138,11 +197,38 @@ export function createIndex({ items, dictionary }: Catalog) {
     if (c.key !== 'text') return exact(c.key, s)
     if (byTerm.has('text:' + s)) return exact('text', s)
     const parts = s.split(' ').map((w) => {
+      if (['y', 'edp', 'edt', 'edc', 'elixir', 'parfum'].includes(w)) return exact('word', w)
       const terms = words.filter((v) => v.includes(w))
       const pool = terms.length ? terms : words.filter((v) => close(w, v))
       return new Set(pool.flatMap((v) => [...exact('word', v)]))
     })
-    return new Set([...parts[0]].filter((i) => parts.every((a) => a.has(i))))
+    const hits = [...parts[0]].filter((i) => parts.every((a) => a.has(i)))
+    const edition = /\b(edt|edp|edc|parfum|elixir)$/.test(s)
+      ? hits.filter((i) => titleRank(items[i], s))
+      : []
+    return new Set(edition.length ? edition : hits)
+  }
+  const titleRank = (p: Perfume, phrase: string) => {
+    if (
+      p.aliases?.some(
+        (alias) => norm(alias + ' ' + (codes[p.concentration || ''] || '')) === phrase,
+      )
+    )
+      return 1000
+    if (!phrase) return 0
+    const edition = norm(p.concentration || '')
+    const name = norm(p.name)
+    const base = edition && name.endsWith(' ' + edition) ? name.slice(0, -edition.length - 1) : name
+    const labels = [
+      name,
+      base + ' ' + edition,
+      base + ' ' + norm(codes[p.concentration || ''] || ''),
+    ]
+    return [p.brand, ...(houseNames[p.brand] || []), ''].some((b) =>
+      labels.some((n) => (norm(b) + ' ' + n).trim() === phrase),
+    )
+      ? 1000
+      : 0
   }
   return (f: Filters): Match => {
     const q = f.q
@@ -192,6 +278,7 @@ export function createIndex({ items, dictionary }: Catalog) {
     if (f.sort === 'Best match' && parsed.length) {
       // Among equal note matches prefer brand-checked entries with known layers.
       const sc = (i: number) =>
+        titleRank(items[i], phrase) +
         (phrase && titles[i].includes(phrase) ? 500 : 0) +
         notes.filter((a) => a.has(i)).length * 100 +
         (items[i].brandUrl ? 10 : 0) +

@@ -2,6 +2,8 @@ name: Test and publish Sillage
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '27 9 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +12,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      publish: ${{ steps.changes.outputs.publish }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -21,16 +25,50 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      - if: github.event_name == 'schedule'
+        run: node scripts/catalog.mjs --daily
+      - id: changes
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || [[ -n "$(git status --porcelain -- catalog public)" ]]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm test
       - run: npm run build
       - run: npm run test:browser
         env:
           BROWSER_BIN: /usr/bin/google-chrome
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - if: github.event_name == 'schedule' && steps.changes.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reviewed-catalog
+          path: |
+            catalog/source.json
+            catalog/editorial.json
+            public/catalog.json
+            public/photos/
+      - if: steps.changes.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
-  deploy:
+  record:
+    if: github.event_name == 'schedule' && needs.build.outputs.publish == 'true'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: reviewed-catalog
+      - name: Record validated snapshot against the original checkout
+        run: |
+          git add -- catalog/source.json catalog/editorial.json public/catalog.json public/photos
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh verified Sillage catalog"
+          git push origin HEAD:main
+  deploy:
+    if: always() && needs.build.result == 'success' && needs.build.outputs.publish == 'true' && (needs.record.result == 'success' || needs.record.result == 'skipped')
+    needs: [build,record]
     runs-on: ubuntu-latest
     permissions:
       pages: write

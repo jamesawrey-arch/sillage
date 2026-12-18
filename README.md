@@ -26,16 +26,7 @@ Data stays in IndexedDB in the current browser and origin. A temporary tab-local
 
 ## Sources and limits
 
-The [Scento perfume database](https://www.scento.com/perfume-database) supplies [1,479 records from 29 October 2026](https://github.com/Scento-com/perfume-dataset/tree/086769ecf1add770ea6646bd4d88d39f0e7cddeb) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fields were selected, aliases and labels normalized and categories mapped for note exploration. The snapshot has 1,388 fully placed pyramids. Blank fields remain unavailable.
-
-- [Parfums de Marly](https://us.parfums-de-marly.com/products/herod) provides Herod’s layer corrections. [Osmetheca](https://osmetheca.be/en/perfumes/herod.html) supplies its year and perfumer.
-- [Tom Ford](https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum) confirms vanilla for Tobacco Vanille. No layer was inferred.
-- [Xerjoff](https://www.xerjoff.com/products/naxos-eau-de-parfum) supplies the additional Naxos record, bringing the total to 1,480. The project shortens tobacco leaf to tobacco for search.
-- [Data: 10ML Fragrance Index](https://10ml.com/perfume-api) provides optional online profiles. Keep linked credit visible and observe the [terms](https://mcp.10ml.com/terms). The build contains no bulk mirror of this API. Filters and ordinary request metadata go to the provider when using Online. Personal notes and ratings stay on the device.
-- Original AI-generated artwork illustrates Herod, Tobacco Vanille, Naxos and twelve note concepts. Other records display note art or a labeled fallback. Generated bottles may differ from retail packaging.
-- Community scores and review totals are not included in the snapshot. The app hides unsupported sorts. A popularity rank is distinct from a rating. Performance values are displayed only when supplied. Never use a note list to infer allergy safety.
-
-The similarity score combines shared notes (50), shared placement (18), shared accords (12), family (12), concentration (5) and shared descriptors (3). The weights are normalized over available evidence. Set comparisons use the Sørensen-Dice coefficient. Favorites and personal ratings can adjust the percentage by up to six points. Results are recommendations, not community ratings or a guarantee of similarity.
+[Open Sillage](https://jamesawrey-arch.github.io/sillage/). The bundled catalog works offline. [The audit](CATALOG.md) describes coverage, attribution, source decisions and unresolved records. The version and snapshot date are in Settings. The photo credit index ships in [credits.txt](https://jamesawrey-arch.github.io/sillage/credits.txt).
 
 ## Build and test
 
@@ -52,20 +43,12 @@ Use the preview URL ending in `/sillage/`. Run `npm run dev` while editing. To s
 
 Set `BROWSER_BIN` to a Chromium-based browser executable and run `npm run test:browser` after building. The suite uses a fresh temporary profile. Set `TEST_10ML=1` to exercise the live provider. The default browser suite expects a secure context such as localhost or HTTPS. The 30,000-row benchmark uses replicated records only for testing.
 
-## Refresh the data
+## Catalog and deployment
 
-Review the upstream release and rights. Update the pinned commit and both SHA-256 digests in `scripts/catalog.mjs`. Inspect changes to stable identifiers, aliases, completeness and the three brand corrections. Run `npm run catalog`, review the `public/catalog.json` diff and reconcile changed expected counts in the tests. Rerun the tests and build. Commit the source, attribution and snapshot together. Existing shelves refer to stable source IDs, so plan a migration before changing those IDs.
+Run `npm run catalog` to rebuild from the pinned upstream commit plus the reviewed data in `catalog/`. Run `node scripts/audit.mjs` to count coverage. To write the enrichment queue outside the published site, run `node scripts/audit.mjs public/catalog.json test-results/gaps.json` after creating `test-results/`. All generated files are public except local test output. Keep personal backups and device profiles out of Git.
 
-Add another source using an adapter that returns the `Perfume` type in `src/engine.ts`. Preserve per-source identifiers, links and missing values. Keep restricted services behind a server-side proxy with spending limits. Never commit keys or export them through Vite environment variables.
+The Pages workflow runs on main, on demand, and daily at 09:27 UTC. The scheduled check uses `npm run catalog:daily`. A changed candidate must pass validation, tests, compilation and the browser suite before a separate job can record it on main. Deploy uses the tested artifact. An unchanged daily check skips publication. A failed deploy can be retried with **Run workflow**. A failed validation leaves the deployed site intact. Review rejected candidates against Git history. To roll back, revert the release commit and publish the revert.
 
-## Optional future GitHub deployment
+For iPhone layout tests, set `WEBKIT_BIN` to the matching Playwright WebKit executable and run `npm run test:mobile`. Set `SNAPS` to an existing directory for captures. For the 1.0 to 1.1 migration test, also set `PREVIOUS_DIST` to a separate built copy of commit `a850198` and run `npm run test:upgrade` with WebKit and Chromium available. Use a test browser profile. `SILLAGE_URL` can point the mobile or Chromium suite at the published app.
 
-The local version does not require publishing. If publishing is authorized later, check the `origin` remote and fetch the latest branch before combining changes. Review the files in `git status`. Keep collection backups, credentials, test profiles and portable runtimes out of commits. For an empty repository, push the reviewed main branch with `git push -u origin main`. If main already exists, reconcile histories first and avoid force pushes.
-
-In the repository settings choose **Pages → Source → GitHub Actions**. Run **Test and publish Sillage** under Actions if the first push preceded configuration. The workflow tests each push to main, builds the catalog-backed app and uploads only `dist/`. Verify the deployment URL on the completed run and test search, offline startup and a backup cycle. Site assets are public. If the repository slug changes, update the base in `vite.config.ts` and the matching paths in `index.html`, the local server and tests.
-
-For later releases, commit reviewed changes and push to main. To roll back, revert the relevant commit and push the revert. The service worker offers an update after the replacement cache is ready. Export your collection first.
-
-On a deployed HTTPS site, open Safari’s Share menu, select **Add to Home Screen**, enable **Open as Web App** if offered and tap Add. Open the new icon once while connected. See [Apple’s guide](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios). Cached information remains available offline. Online searches still require internet.
-
-The compiled site's licenses are included in `dist/licenses.txt`. The Windows runtime has a separate license.
+On iPhone, keep the original Home Screen installation. Reopen it online and accept the offered update. The app scope, manifest ID, app address, personal IndexedDB store and backup schema are unchanged. Images and catalog are part of the same versioned cache. The app only removes its own previous release caches. Clearing site data or reinstalling may remove personal information.

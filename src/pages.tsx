@@ -17,7 +17,8 @@ import {
   type Shelf,
   label,
   norm,
-  layerNames,
+  additional,
+  noteGroups,
   values,
   similar,
   profile,
@@ -59,7 +60,7 @@ export function Discover({
   settings,
   search,
 }: { settings: () => void; search: () => void } & PageProps) {
-  const hero = byId.get('parfums-de-marly-herod') || all[0]
+  const hero = byId.get('versace-eros-eau-de-parfum') || all[0]
   const recent = list(state.recent, byId),
     user = useMemo(() => profile(all, state.shelf), [all, state.shelf])
   const picks = useMemo(() => {
@@ -74,7 +75,7 @@ export function Discover({
   }, [user, all, state.shelf])
   const upcoming = all
     .filter((p) => p.year)
-    .sort((a, b) => b.year! - a.year!)
+    .sort((a, b) => b.year! - a.year! || (b.release || '').localeCompare(a.release || ''))
     .slice(0, 8)
   const mine = all
     .filter((p) => state.shelf[p.id]?.rating)
@@ -99,8 +100,11 @@ export function Discover({
       <button className="feature" onClick={() => actions.open(hero)}>
         <Bottle p={hero} />
         <div className="eyebrow">In focus</div>
-        <div className="featureName">{hero.name}</div>
+        <div className="featureName">
+          {hero.concentration ? hero.name.replace(' ' + hero.concentration, '') : hero.name}
+        </div>
         <div>{hero.brand}</div>
+        <div className="focusEdition">{hero.concentration}</div>
         <span>
           View fragrance <ArrowRight size={17} />
         </span>
@@ -123,7 +127,16 @@ export function Discover({
         items={
           recent.length
             ? recent.slice(0, 8)
-            : list(['tom-ford-tobacco-vanille', 'xerjoff-naxos'], byId)
+            : list(
+                [
+                  'armaf-odyssey-spectra',
+                  'dior-sauvage-eau-de-toilette',
+                  'jean-paul-gaultier-le-male-elixir',
+                  'tom-ford-tobacco-vanille',
+                  'xerjoff-naxos',
+                ],
+                byId,
+              )
         }
         open={actions.open}
       />
@@ -143,7 +156,7 @@ export function Discover({
             {[
               ...new Set(
                 all
-                  .filter((p) => p.rank)
+                  .filter((p) => p.rank && p[k])
                   .sort((a, b) => a.rank! - b.rank!)
                   .map((p) => p[k]),
               ),
@@ -193,13 +206,20 @@ export function Detail({
   find,
   back,
   edit,
+  rate,
   compare,
-}: { p: Perfume; back: () => void; edit: () => void; compare: () => void } & PageProps) {
+}: {
+  p: Perfume
+  back: () => void
+  edit: () => void
+  rate: (n: number) => void
+  compare: () => void
+} & PageProps) {
   const entry = state.shelf[p.id],
     checked = state.compare.includes(p.id)
   const matches = useMemo(() => similar(p, all, profile(all, state.shelf)), [p, all, state.shelf])
-  const general = p.notes.filter((n) => ![...p.top, ...p.heart, ...p.base].includes(n))
-  const source = p.brandUrl || p.url
+  const groups = noteGroups(p)
+  const flat = groups[0]?.title === 'Fragrance Notes'
   return (
     <div className="detail">
       <div className="hero">
@@ -217,14 +237,9 @@ export function Detail({
         </button>
         <h1>{p.name}</h1>
         <div>
-          {[
-            p.concentration || 'Concentration unavailable',
-            p.year || 'Year unavailable',
-            p.perfumers.join(', ') || 'Perfumer unavailable',
-          ].join('  ·  ')}
+          {[p.concentration, p.edition, p.year, p.perfumers.join(', ')].filter(Boolean).join(' · ')}
         </div>
       </header>
-      {p.provider === '10ML' && <Credit />}
       <div className="buttons">
         <button className="primary" onClick={edit}>
           <Plus size={20} />
@@ -235,52 +250,57 @@ export function Detail({
           {checked ? 'Comparing' : 'Compare'}
         </button>
       </div>
-      <div className="row headline">
-        <h2>Note pyramid</h2>
-        <Link href={source}>{p.brandUrl ? 'From the brand' : p.provider}</Link>
+      {!!groups.length && (
+        <>
+          <h2>{flat ? 'Fragrance Notes' : 'Note pyramid'}</h2>
+          <div className="pyramid">
+            {groups.map(({ title, notes }) => (
+              <section key={title} className="stratum">
+                {!flat && <h3>{title}</h3>}
+                <div className="levelnotes">
+                  {notes.map((n) => (
+                    <button className="ingredient" key={n} onClick={() => find(noteChip(n))}>
+                      <NoteArt n={n} />
+                      {label(n)}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        </>
+      )}
+      <div className="rate">
+        <span>{entry?.rating ? 'My rating' : 'Rate this fragrance'}</span>
+        <div>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              aria-pressed={entry?.rating === n}
+              aria-label={'Rate ' + n + ' out of 5'}
+              onClick={() => rate(entry?.rating === n ? 0 : n)}
+            >
+              <Star size={20} fill={n <= (entry?.rating || 0) ? 'currentColor' : 'none'} />
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="pyramid">
-        {(['top', 'heart', 'base', 'notes'] as const).map((k) => {
-          const a = k === 'notes' ? general : p[k]
-          if (k === 'notes' && !a.length) return null
-          return (
-            <div className="layer" key={k}>
-              <div className="tier">{k === 'notes' ? 'Unplaced' : layerNames[k]}</div>
-              <div className="levelnotes">
-                {a.map((n) => (
-                  <button className="ingredient" key={n} onClick={() => find(noteChip(n))}>
-                    <NoteArt n={n} />
-                    {n}
-                  </button>
-                ))}
-                {!a.length && <p>Unavailable</p>}
-              </div>
-            </div>
-          )
-        })}
-      </div>
-      <p>
-        {p.art
-          ? 'Concept bottle illustration. '
-          : !p.image
-            ? 'Note artwork shown in place of a bottle photo. '
-            : ''}
-        Select a note to search across all layers.
-      </p>
-      <Metrics p={p} entry={entry} />
+      <Metrics p={p} />
       {!!entry?.memo && (
         <>
           <h3>My notes</h3>
           <p className="whitespace-pre-wrap">{entry.memo}</p>
         </>
       )}
-      <h2>Similar fragrances</h2>
-      <p>
-        Sillage estimates based on shared notes, layers, accords, family, concentration and your
-        preferences. A high score doesn’t guarantee a similar smell.
-      </p>
-      {!matches.length && <p>No shared notes in the local catalog.</p>}
-      {matches.some((m) => m.p.provider === '10ML') && <Credit />}
+      {!!matches.length && (
+        <>
+          <h2>Similar fragrances</h2>
+          <p>Estimated from shared notes, composition and your preferences.</p>
+        </>
+      )}
+      {!p.editorial &&
+        p.provider !== '10ML' &&
+        matches.some((m) => m.p.editorial || m.p.provider === '10ML') && <Credit />}
       {matches.map((m) => (
         <Result
           p={m.p}
@@ -291,21 +311,45 @@ export function Detail({
           }
         />
       ))}
-      <h2>Sources</h2>
-      <div className="sources">
-        <Link href={p.url}>{p.provider} record</Link>
-        {p.brandUrl && p.brandUrl !== p.url && <Link href={p.brandUrl}>Brand notes</Link>}
-        {p.credit && <Link href={p.credit}>Perfumer and year · Osmetheca</Link>}
-      </div>
-      {p.provider === 'Scento' && (
-        <p>
-          Adapted from <Link href="https://www.scento.com/perfume-database">Scento</Link> under{' '}
-          <Link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Link>.{' '}
-          {p.brandUrl
-            ? 'Includes brand-verified note corrections.'
-            : 'Labels normalized for search.'}
-        </p>
-      )}
+      <details className="provenance">
+        <summary>Sources &amp; credits</summary>
+        <div className="sources">
+          <Link href={p.url}>
+            {p.provider === 'House' ? p.brand + ' · product source' : p.provider + ' record'}
+          </Link>
+          {p.brandUrl && p.brandUrl !== p.url && <Link href={p.brandUrl}>From the brand</Link>}
+          {p.noteUrl && <Link href={p.noteUrl}>Note placement · retailer</Link>}
+          {p.recordUrl && <Link href={p.recordUrl}>Wikidata · CC0</Link>}
+          {p.releaseUrl && <Link href={p.releaseUrl}>Release reference</Link>}
+          {p.credit && <Link href={p.credit}>Perfumer and year · Osmetheca</Link>}
+          {p.photoSource && (
+            <Link href={p.photoSource}>
+              {p.photoSource.includes('wikimedia.org')
+                ? 'Wikimedia Commons · bottle'
+                : 'Open Beauty Facts · CC BY-SA 3.0'}
+            </Link>
+          )}
+          <Link href="credits.txt">Photography credits</Link>
+        </div>
+        {p.sourceFamily && (
+          <p>
+            Scento groups · {[p.sourceFamily, p.sourceSecondary].filter(Boolean).join(' / ')}.
+            Family labels are adapted for browsing. Seasons and wear times are editorial.
+          </p>
+        )}
+        {p.provider === 'Scento' && (
+          <p>
+            Adapted from the Scento Team, scento.com ·{' '}
+            <Link href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Link>.
+          </p>
+        )}
+        {p.editorial && (
+          <p>
+            10ML supplements the profile with editorial accords, performance and available
+            biographical details.
+          </p>
+        )}
+      </details>
     </div>
   )
 }
@@ -410,7 +454,7 @@ export function Comparison({
         </div>
       ) : (
         <>
-          {rows.some((p) => p.provider === '10ML') && <Credit />}
+          {rows.some((p) => p.editorial || p.provider === '10ML') && <Credit />}
           <div
             className="compareGrid"
             style={{ gridTemplateColumns: 'repeat(' + rows.length + ',minmax(0,1fr))' }}
@@ -466,53 +510,64 @@ export function Comparison({
             'Top',
             'Heart',
             'Base',
-          ].map((k, i) => (
-            <section className="measure" key={k}>
-              <div className="eyebrow">{k}</div>
-              <div
-                className="compareGrid"
-                style={{ gridTemplateColumns: 'repeat(' + rows.length + ',minmax(0,1fr))' }}
-              >
-                {rows.map((p) => {
-                  const lvl = (v?: number) => (v ? v + ' / 5' : '—')
-                  const cell = [
-                    values(p).filter((n) => shared(n) === 1),
-                    p.family,
-                    p.concentration,
-                    lvl(p.rating),
-                    lvl(state.shelf[p.id]?.rating),
-                    lvl(p.longevity),
-                    lvl(p.projection),
-                    lvl(p.sillage),
-                    p.seasons.join(', '),
-                    p.times.join(', '),
-                    p.top,
-                    p.heart,
-                    p.base,
-                  ][i]
-                  return (
-                    <div key={p.id}>
-                      {Array.isArray(cell)
-                        ? cell.length
-                          ? cell.map((n) => (
-                              <button
-                                key={n}
-                                className={shared(n) > 1 ? 'gold' : ''}
-                                onClick={() => find(noteChip(n))}
-                              >
-                                {n}
-                              </button>
-                            ))
-                          : i === 0
-                            ? 'None'
-                            : '—'
-                        : cell || '—'}
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
-          ))}
+            rows.some((p) => p.top.length || p.heart.length || p.base.length)
+              ? 'Additional Notes'
+              : 'Fragrance Notes',
+          ].map((k, i) =>
+            (i === 3 && !rows.some((p) => p.rating)) ||
+            (i >= 5 &&
+              i <= 7 &&
+              !rows.some((p) => [p.longevity, p.projection, p.sillage][i - 5])) ||
+            (i >= 10 &&
+              !rows.some((p) => [p.top, p.heart, p.base, additional(p)][i - 10].length)) ? null : (
+              <section className="measure" key={k}>
+                <div className="eyebrow">{k}</div>
+                <div
+                  className="compareGrid"
+                  style={{ gridTemplateColumns: 'repeat(' + rows.length + ',minmax(0,1fr))' }}
+                >
+                  {rows.map((p) => {
+                    const lvl = (v?: number) => (v ? v + ' / 5' : '—')
+                    const cell = [
+                      values(p).filter((n) => shared(n) === 1),
+                      p.family,
+                      p.concentration,
+                      lvl(p.rating),
+                      lvl(state.shelf[p.id]?.rating),
+                      lvl(p.longevity),
+                      lvl(p.projection),
+                      lvl(p.sillage),
+                      p.seasons.join(', '),
+                      p.times.join(', '),
+                      p.top,
+                      p.heart,
+                      p.base,
+                      additional(p),
+                    ][i]
+                    return (
+                      <div key={p.id}>
+                        {Array.isArray(cell)
+                          ? cell.length
+                            ? cell.map((n) => (
+                                <button
+                                  key={n}
+                                  className={shared(n) > 1 ? 'gold' : ''}
+                                  onClick={() => find(noteChip(n))}
+                                >
+                                  {n}
+                                </button>
+                              ))
+                            : i === 0
+                              ? 'None'
+                              : '—'
+                          : cell || '—'}
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+            ),
+          )}
           <p>
             Gold notes appear in multiple bottles. A dash indicates missing data. Performance values
             are source estimates.

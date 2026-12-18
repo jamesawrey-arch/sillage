@@ -3,7 +3,15 @@ self.addEventListener('install', (e) =>
   e.waitUntil(
     (async () => {
       const c = await caches.open(version)
-      await c.addAll(assets.map((s) => new Request(s, { cache: 'reload' })))
+      try {
+        await c.addAll(assets.map((s) => new Request(s, { cache: 'reload' })))
+        const response = await c.match('catalog.json', { ignoreVary: true })
+        if (!response || (await response.json()).revision !== revision)
+          throw Error('Catalog and shell do not match')
+      } catch (error) {
+        await caches.delete(version)
+        throw error
+      }
     })(),
   ),
 )
@@ -14,7 +22,7 @@ self.addEventListener('activate', (e) =>
   e.waitUntil(
     (async () => {
       for (const k of await caches.keys())
-        if (k.startsWith('sillage-') && k !== version) await caches.delete(k)
+        if (/^sillage-[0-9a-f]{16}$/.test(k) && k !== version) await caches.delete(k)
       await self.clients.claim()
     })(),
   ),

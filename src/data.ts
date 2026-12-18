@@ -103,17 +103,9 @@ function onlineRow(raw: Record<string, unknown>): Perfume {
   if (!allowed.test(id) || !clean(x.house) || !clean(x.name))
     throw Error('The source returned an incomplete record.')
   const concentration = clean(x.concentration)
-  const art: Perfume['art'] = (
-    {
-      'xerjoff-naxos-edp': 'naxos',
-      'tom-ford-private-blend-tobacco-vanille-edp': 'vanille',
-      'parfums-de-marly-herod-edp': 'herod',
-    } as const
-  )[id as 'xerjoff-naxos-edp']
   const p: Perfume = {
     id: '10ml:' + id,
     provider: '10ML',
-    art,
     brand: clean(x.house),
     name: clean(x.name),
     family: clean(x.family),
@@ -139,6 +131,7 @@ function onlineRow(raw: Record<string, unknown>): Perfume {
     projection: level(x.projection),
     longevity: level(x.longevity),
   }
+  for (const layer of ['top', 'heart', 'base'] as const) p[layer] = [...new Set(p[layer])]
   p.notes = values(p)
   return p
 }
@@ -165,7 +158,7 @@ export function restore(text: string, current: State): State {
       !Array.isArray(e?.lists) ||
       !e.lists.every((x) => statuses.includes(x)) ||
       typeof e.memo !== 'string' ||
-      e.memo.length > 12000 ||
+      e.memo.length > 25000 ||
       !Number.isInteger(e.rating) ||
       e.rating < 0 ||
       e.rating > 5
@@ -266,4 +259,34 @@ export async function online(
     next.push(data.next_cursor || null)
   }
   return { items: [...rows.values()], next, total: partial ? undefined : total, partial }
+}
+
+// Two confirmed duplicate source IDs. Retain the user's labels, memo and both ratings on conflicts.
+export function reconcile(input: State, redirects: Record<string, string>): State {
+  const shelf = { ...input.shelf }
+  for (const [old, id] of Object.entries(redirects)) {
+    const a = shelf[old],
+      b = shelf[id]
+    if (!a) continue
+    shelf[id] = !b
+      ? a
+      : {
+          lists: [...new Set([...b.lists, ...a.lists])],
+          rating: b.rating || a.rating,
+          memo: [
+            ...new Set(
+              [
+                b.memo,
+                a.memo,
+                a.rating && b.rating && b.rating !== a.rating
+                  ? 'Earlier rating · ' + a.rating + ' / 5'
+                  : '',
+              ].filter(Boolean),
+            ),
+          ].join('\n\n'),
+        }
+    delete shelf[old]
+  }
+  const ids = (xs: string[]) => [...new Set(xs.map((x) => redirects[x] || x))]
+  return { ...input, shelf, recent: ids(input.recent), compare: ids(input.compare) }
 }

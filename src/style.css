@@ -246,15 +246,6 @@ textarea::placeholder {
   pointer-events: none;
   border-radius: inherit;
 }
-.feature .bottle {
-  position: absolute;
-  right: -4%;
-  top: -4%;
-  height: 113%;
-  max-width: none;
-  z-index: -1;
-  mask-image: linear-gradient(90deg, transparent 2%, black 35%);
-}
 .featureName {
   font-size: 53px;
   letter-spacing: -1.6px;
@@ -363,16 +354,6 @@ textarea::placeholder {
   overflow: hidden;
   display: grid;
   place-items: center;
-}
-.art .bottle {
-  height: 105px;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent),
-    linear-gradient(180deg, transparent, #000 5%, #000 93%, transparent);
-  mask-composite: intersect;
-}
-.art .naxos {
-  height: 96px;
 }
 .caption {
   padding: 11px 13px 13px;
@@ -599,22 +580,6 @@ nav b {
   align-items: center;
   justify-content: center;
 }
-.mini img {
-  width: 100%;
-  height: 93%;
-  object-fit: cover;
-  mask-image: linear-gradient(transparent, black 6%, black 93%, transparent);
-}
-.mini .herod {
-  height: 100%;
-  mask: none;
-}
-.mini .naxos {
-  height: 86%;
-}
-.mini .botanical {
-  width: 62%;
-}
 .data {
   min-width: 0;
   flex: 1;
@@ -690,25 +655,6 @@ nav b {
   overflow: hidden;
   margin: calc(-4px - var(--safe)) calc(-1 * var(--pad)) 0;
 }
-.hero .bottle {
-  position: absolute;
-  top: calc(var(--safe) - 19px);
-  height: 316px;
-  left: 50%;
-  transform: translateX(-50%);
-  mask-image:
-    linear-gradient(90deg, transparent 0%, black 21%, black 79%, transparent 100%),
-    linear-gradient(180deg, transparent, black 10%);
-  mask-composite: intersect;
-}
-.hero .bottle.naxos,
-.hero .bottle.vanille {
-  height: 248px;
-  top: calc(var(--safe) + 13px);
-  mask-image:
-    linear-gradient(90deg, transparent, black 22%, black 78%, transparent),
-    linear-gradient(180deg, transparent, black 3%, black 95%, transparent);
-}
 .hero:after {
   position: absolute;
   inset: 0;
@@ -780,49 +726,23 @@ nav b {
 .pyramid {
   margin: 3px 0 22px;
 }
-.layer {
-  display: flex;
-  align-items: center;
-  position: relative;
+.stratum + .stratum {
+  border-top: 1px solid #ffffff12;
+  margin-top: 12px;
 }
-.tier {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  width: 21%;
+.stratum h3 {
   color: var(--gold);
-  font-size: 14px;
-  font-weight: 500;
-}
-.tier:before {
-  content: '';
-  border: 3px solid #0d0d0f;
-  border-radius: 100%;
-  background: var(--gold);
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-  z-index: 1;
-}
-.layer:not(:last-child):before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  height: 100%;
-  left: 6px;
-  width: 1px;
-  background: #d3b58355;
+  font:
+    550 13px/1.4 Inter,
+    sans-serif;
+  letter-spacing: 0.055em;
+  margin: 16px 0 5px;
 }
 .levelnotes {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 79%;
-  align-items: stretch;
-  grid-auto-rows: minmax(89px, auto);
-}
-.layer:not(:last-child) .levelnotes {
-  border-bottom: 1px solid #ffffff11;
+  grid-template-columns: repeat(auto-fit, minmax(min(83px, 25%), 1fr));
+  gap: 4px;
+  grid-auto-rows: minmax(86px, auto);
 }
 .levelnotes .ingredient {
   gap: 6px;
@@ -861,7 +781,7 @@ dd,
   color: var(--text);
 }
 meter {
-  accent-color: var(--gold);
+  color: var(--gold);
   margin-left: auto;
 }
 .sources {
@@ -1186,4 +1106,214 @@ aside {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* The image always shows the full edition, including cap and base. */
+.art,
+.mini {
+  background: radial-gradient(ellipse at top, #33291f, #141313);
+}
+.art .bottle,
+.mini .bottle,
+.hero .bottle,
+.feature .bottle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mask-image: none;
+  padding: 7px;
+  background: #f9f8f6;
+  border-radius: inherit;
+}
+.art:has(.bottle),
+.mini:has(.bottle) {
+  background: #f9f8f6;
+}
+.art .bottle {
+  max-height: 111px;
+}
+.mini .bottle,
+.art .bottle,
+.hero .bottle,
+.feature .bottle {
+  mix-blend-mode: multiply;
+}
+.hero:has(.bottle) {
+  background: radial-gradient(ellipse at center, #fffefa 18%, #e7dfd2 56%, #89755b);
+}
+.hero .bottle {
+  position: absolute;
+  top: var(--safe);
+  height: calc(100% - var(--safe));
+  left: 0;
+  padding: 25px 20%;
+  transform: none;
+}
+.hero:has(.bottle):after {
+  background: linear-gradient(transparent 91%, #0d0d0f);
+}
+.hero:has(.bottle) .tools button {
+  background: #171718d9;
+}
+.feature {
+  background: linear-gradient(105deg, #17120f, #34271c 49%, #f8ecd8 67%, #fff9f1);
+}
+.feature .bottle,
+.feature .fallback {
+  position: absolute;
+  inset: 6% 1% auto auto;
+  width: 38%;
+  height: 88%;
+  z-index: -1;
+  background: transparent;
+}
+.feature .fallback {
+  background: #211b16;
+}
+.feature:has(.fallback) {
+  background: #1e1814;
+}
+.fallback img {
+  opacity: 0.78;
+  width: 30%;
+  max-width: 54px;
+  height: auto;
+  mask-image: none;
+}
+.fallback span {
+  font:
+    500 17px/1.05 Display,
+    serif;
+  letter-spacing: 0.025em;
+}
+.hero .fallback span {
+  font-size: 30px;
+}
+.hero .fallback img {
+  width: 60px;
+}
+.botanical.photo {
+  object-fit: cover;
+  background: #2a221a;
+  display: block;
+  min-height: 0;
+}
+.levelnotes .ingredient {
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  line-height: 1.35;
+  overflow-wrap: normal;
+  hyphens: auto;
+  word-break: normal;
+}
+.levelnotes .botanical,
+.levelnotes .symbol {
+  width: 50px;
+  height: 50px;
+}
+.rate,
+.upgrade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-block: 1px solid #ffffff15;
+  font-size: 14px;
+}
+.rate div {
+  display: flex;
+}
+.rate button {
+  display: grid;
+  place-content: center;
+  color: var(--gold);
+  width: clamp(33px, 9vw, 44px);
+  height: 44px;
+}
+.provenance {
+  margin: 18px 0;
+  font-size: 14px;
+}
+.provenance summary {
+  cursor: pointer;
+  color: var(--gold);
+  padding: 14px 0;
+}
+.bars > div {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 12px;
+}
+.bars meter {
+  width: 100%;
+}
+.upgrade {
+  position: sticky;
+  top: var(--safe);
+  z-index: 12;
+  background: #211d19ed;
+  border-radius: 16px;
+  padding: 0 14px;
+  color: var(--gold);
+}
+.upgrade button {
+  font-weight: 600;
+  min-height: 44px;
+}
+.detail h3 small {
+  font:
+    400 13px Inter,
+    sans-serif;
+  color: #bcb5ab;
+}
+@media (max-width: 370px) {
+  .levelnotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.focusEdition {
+  font-size: 13px;
+  color: #e7dac7;
+  margin: 4px 0 15px;
+}
+.hero .fallback {
+  background: radial-gradient(ellipse at center, #332920, #0d0d0f 77%);
+}
+.stratum .levelnotes {
+  grid-template-columns: repeat(auto-fit, minmax(min(84px, 26%), 1fr));
+}
+.stratum .ingredient {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 370px) {
+  .stratum .levelnotes {
+    grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  }
+}
+
+meter {
+  appearance: none;
+  height: 6px;
+  background: #3b3530;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+meter::-webkit-meter-bar {
+  background: #3b3530;
+  border: 0;
+  border-radius: 8px;
+  height: 6px;
+}
+meter::-webkit-meter-optimum-value {
+  background: currentColor;
+  border-radius: 8px;
+}
+meter::-moz-meter-bar {
+  background: currentColor;
 }

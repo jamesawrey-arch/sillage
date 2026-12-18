@@ -1,6 +1,6 @@
 {
   "name": "sillage",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,9 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "catalog:daily": "node scripts/catalog.mjs --daily",
+    "test:mobile": "node tests/mobile.mjs",
+    "test:upgrade": "node tests/upgrade.mjs",
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {

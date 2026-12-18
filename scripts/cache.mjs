@@ -19,6 +19,16 @@ for (const pkg of deps) {
   licenses += pkg + '\n\n' + (await readFile(root + file, 'utf8')) + '\n\n'
 }
 await writeFile('dist/licenses.txt', licenses)
+const photos = JSON.parse(await readFile('catalog/photos.json', 'utf8'))
+const credits = Object.entries(photos)
+  .map(([name, p]) => [name, p.by, p.source, p.license + ' ' + p.terms, p.original].join('\n'))
+  .join('\n\n')
+await writeFile(
+  'dist/credits.txt',
+  'Sillage · Photographs\n\nUnmodified thumbnails. Notes are displayed in circular frames. Individual photo licenses follow. Bottle photos from Open Beauty Facts contributors, https://world.openbeautyfacts.org/data, and Wikimedia Commons. Botanical photographs via Wikimedia Commons.\n\n' +
+    credits,
+)
+const catalog = JSON.parse(await readFile('dist/catalog.json', 'utf8'))
 const files = (await readdir('dist', { recursive: true, withFileTypes: true }))
   .filter((x) => x.isFile() && x.name !== 'sw.js')
   .map((x) => (x.parentPath + '/' + x.name).replaceAll('\\', '/').split('dist/').at(-1))
@@ -32,6 +42,8 @@ await writeFile(
     hash.update(worker).digest('hex').slice(0, 16) +
     '", assets=' +
     JSON.stringify(files) +
+    ', revision=' +
+    JSON.stringify(catalog.revision) +
     ';\n' +
     worker,
 )

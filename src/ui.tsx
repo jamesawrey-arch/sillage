@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, Check, ChevronRight, Heart, Leaf, Star, X, Flower2 } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronRight, Heart, Leaf, Star, X } from 'lucide-react'
 import {
+  type Catalog,
   type Chip,
   type Perfume,
   type Entry,
@@ -63,12 +64,31 @@ const art = [
   'cedarwood',
   'lavender',
 ]
+let images: Record<string, string> = {}
+const editions = new Map<string, Perfume>()
+export function configureMedia(catalog: Catalog) {
+  images = catalog.noteImages || {}
+  for (const p of catalog.items) if (p.editorial) editions.set('10ml:' + p.editorial, p)
+}
 export function NoteArt({ n }: { n: string }) {
+  const url = images[n.toLowerCase()]
+  const [broken, set] = useState('')
+  if (url && broken !== url)
+    return (
+      <img
+        decoding="async"
+        loading="lazy"
+        onError={() => set(url)}
+        className="botanical photo"
+        alt=""
+        src={url}
+      />
+    )
   const i = art.indexOf(norm(n))
-  if (i < 0)
+  if (i < 0 || url)
     return (
       <span aria-hidden="true" className="symbol">
-        {label(n).slice(0, 2)}
+        <Leaf size={19} />
       </span>
     )
   return (
@@ -81,26 +101,29 @@ export function NoteArt({ n }: { n: string }) {
   )
 }
 export function Bottle({ p }: { p: Perfume }) {
-  const [failed, set] = useState(false)
-  if (p.art || (p.image && !failed))
+  const [failed, set] = useState('')
+  const match = editions.get(p.id)
+  const url =
+    p.provider === '10ML'
+      ? match?.concentration === p.concentration && match?.brand === p.brand
+        ? match?.image
+        : undefined
+      : p.image
+  if (url && url !== failed)
     return (
       <img
-        className={'bottle ' + (p.art || '')}
+        className="bottle"
         loading="lazy"
-        alt={p.art ? p.name + ' · concept illustration' : p.name}
-        src={p.art ? p.art + '.webp' : p.image}
-        onError={() => set(true)}
+        decoding="async"
+        alt={[p.brand, p.name, p.concentration, 'bottle'].filter(Boolean).join(' ')}
+        src={url}
+        onError={() => set(url)}
       />
     )
-  const icon = values(p).find((v) => art.includes(norm(v)))
   return (
-    <div
-      className="fallback"
-      role="img"
-      aria-label={icon ? icon + ' note, bottle photo unavailable' : 'Bottle photo unavailable'}
-    >
-      {icon ? <NoteArt n={icon} /> : <Flower2 size={40} />}
-      <span>{icon || 'No image'}</span>
+    <div className="fallback" role="img" aria-label="Sillage · bottle photo pending">
+      <img src="mark.svg" width="32" height="39" alt="" />
+      <span>Sillage</span>
     </div>
   )
 }
@@ -133,6 +156,9 @@ export function Tile({ p, open, info }: { p: Perfume; open: (p: Perfume) => void
       <div className="caption">
         <div className="eyebrow">{p.brand}</div>
         <h3>{p.name}</h3>
+        {p.concentration && !norm(p.name).includes(norm(p.concentration)) && (
+          <small>{p.concentration}</small>
+        )}
         {info && <small>{info}</small>}
         {p.provider === '10ML' && <small>10ML</small>}
       </div>
@@ -155,7 +181,7 @@ export function Rail({
           <Tile key={p.id} p={p} open={open} info={info?.(p)} />
         ))}
       </div>
-      {items.some((p) => p.provider === '10ML') && <Credit />}
+      {items.some((p) => p.editorial || p.provider === '10ML') && <Credit />}
     </>
   )
 }
@@ -192,9 +218,7 @@ export function Result({
             {p.brand}
           </div>
           <h3>{p.name}</h3>
-          <div className="sub">
-            {[p.concentration, p.family].filter(Boolean).join('  ·  ') || 'Details unavailable'}
-          </div>
+          <div className="sub">{[p.concentration, p.family].filter(Boolean).join('  ·  ')}</div>
           {extra ? (
             <div className="short">{extra}</div>
           ) : (
@@ -210,13 +234,12 @@ export function Result({
         </div>
       </button>
       <Favorite p={p} on={!!entry?.lists.includes('Favorite')} toggle={actions.toggle} />
-      <span
-        className="rating"
-        aria-label={p.rating ? 'Community rating ' + p.rating : 'Community rating unavailable'}
-      >
-        <Star size={15} />
-        {p.rating ?? '—'}
-      </span>
+      {p.rating && (
+        <span className="rating" aria-label={'Community rating ' + p.rating}>
+          <Star size={15} />
+          {p.rating}
+        </span>
+      )}
     </article>
   )
 }
@@ -335,61 +358,80 @@ export function Sheet({
     </dialog>
   )
 }
-export function Metrics({ p, entry }: { p: Perfume; entry?: Entry }) {
+export function Metrics({ p }: { p: Perfume }) {
+  const fields = [
+    ['Family', p.family],
+    ['Secondary family', p.secondary],
+    ['Classification', p.gender && label(p.gender)],
+    ['Season', p.seasons.map(label).join(', ')],
+    ['Time & occasion', p.times.map(label).join(', ')],
+    ['Community score', p.rating && p.rating + ' / 5'],
+    ['Ratings', p.ratings],
+    ['Written reviews', p.reviews],
+  ].filter(([, v]) => v !== undefined && v !== null && v !== '')
+  const descriptors = p.accords?.length ? p.accords : p.traits
+  const levels = (['longevity', 'projection', 'sillage'] as const).filter((k) => p[k] != null)
+  const bars =
+    p.accords?.length &&
+    descriptors.every((x) => {
+      const n = p.accordStrengths?.[x]
+      return n != null && n >= 0 && n <= 100
+    })
   return (
     <>
-      <h2>Profile</h2>
-      <dl>
-        {[
-          ['Family', p.family],
-          ['Secondary family', p.secondary],
-          ['Classification', p.gender],
-          ['Season', p.seasons.map(label).join(', ')],
-          ['Time & occasion', p.times.map(label).join(', ')],
-          ['Community score', p.rating && p.rating + ' / 5'],
-          ['Reviews', p.reviews],
-          ['My rating', entry?.rating ? entry.rating + ' / 5' : null],
-        ].map(([a, b]) => (
-          <div key={a}>
-            <dt>{a}</dt>
-            <dd>{b ?? 'Unavailable'}</dd>
-          </div>
-        ))}
-      </dl>
-      <h3>Accords</h3>
-      {p.accords?.length ? (
-        <div className="flow">
-          {p.accords.map((x) => (
-            <span key={x} className="tag">
-              {label(x)}
-            </span>
-          ))}
-        </div>
-      ) : (
-        <p>Accords unavailable.</p>
+      {!!fields.length && (
+        <>
+          <h2>Profile</h2>
+          <dl>
+            {fields.map(([a, b]) => (
+              <div key={a}>
+                <dt>{a}</dt>
+                <dd>{b}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
       )}
-      {!!p.traits.length && <p>Source descriptors · {p.traits.map(label).join(', ')}</p>}
-      <h3>Performance</h3>
-      {(['longevity', 'projection', 'sillage'] as const).map((k) => (
-        <div className="level" key={k}>
-          <span>{label(k)}</span>
-          {p[k] ? (
-            <>
+      {!!descriptors.length && (
+        <>
+          <h3>{p.accords?.length ? 'Main accords' : 'Scent character'}</h3>
+          <div className={bars ? 'bars' : 'flow'}>
+            {descriptors.map((x, i) =>
+              bars ? (
+                <div key={x}>
+                  <span>{label(x)}</span>
+                  <meter
+                    min={0}
+                    max={100}
+                    value={p.accordStrengths![x]}
+                    aria-label={x}
+                    style={{ color: ['#cfa570', '#b58978', '#91af9b', '#a297be'][i % 4] }}
+                  />
+                </div>
+              ) : (
+                <span key={x} className="tag">
+                  {label(x)}
+                </span>
+              ),
+            )}
+          </div>
+        </>
+      )}
+      {!!levels.length && (
+        <>
+          <h3>
+            Performance <small>· Editorial estimates</small>
+          </h3>
+          {levels.map((k) => (
+            <div className="level" key={k}>
+              <span>{label(k)}</span>
               <meter min="0" max="5" value={p[k]} aria-label={k} />
               {p[k]} / 5
-            </>
-          ) : (
-            <span>Unavailable</span>
-          )}
-        </div>
-      ))}
-      <p>
-        {p.provider} ·{' '}
-        {p.provider === '10ML'
-          ? 'Editorial profile. Performance values are provider estimates.'
-          : 'These are source descriptions.'}{' '}
-        Unavailable values are left blank or marked with a dash.
-      </p>
+            </div>
+          ))}
+        </>
+      )}
+      {(p.editorial || p.provider === '10ML') && <Credit />}
     </>
   )
 }

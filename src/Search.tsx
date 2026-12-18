@@ -424,7 +424,7 @@ export function SearchPage({
               </button>
             </div>
           )}
-          {!web && visible.some((p) => p.provider === '10ML') && <Credit />}
+          {!web && visible.some((p) => p.editorial || p.provider === '10ML') && <Credit />}
           <WindowList items={visible} actions={actions} chips={match.parsed} />
           {web && live?.next.some(Boolean) && (
             <button className="secondary w-full" disabled={!ready} onClick={() => run(true)}>
